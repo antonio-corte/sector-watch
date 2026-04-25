@@ -1,0 +1,55 @@
+# Acceptance Criteria V1
+
+## Purpose
+Defines pass/fail rules for MVP.
+
+---
+
+## Gameplay Criteria
+
+Player must be able to:
+- start a shift
+- see events spawn
+- inspect events
+- observe time pause
+- assign heroes
+- dispatch missions
+- see results
+- complete shift
+- level up
+
+---
+
+## System Criteria
+
+- success formula works deterministically
+- hero states transition correctly
+- timers behave correctly
+- bonds increase correctly
+- injuries apply correctly
+
+---
+
+## UI Criteria
+
+- UI is readable
+- hero states are clear
+- events are distinguishable
+- interactions work (drag/drop)
+
+---
+
+## Content Criteria
+
+- all YAML validates
+- all tags valid
+- passives trigger correctly
+
+---
+
+## Failure Conditions
+
+Fail MVP if:
+- player cannot understand outcomes
+- systems produce inconsistent results
+- UI blocks core loop

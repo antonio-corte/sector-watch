@@ -1,0 +1,33 @@
+---
+id: HERO-003
+codename: Slipstream
+hero_id: HERO-003
+hero_name: Nico Serrano
+hero_codename: Slipstream
+core_fantasy: A darkly stylish urban interceptor who reaches trouble fast and solves moving problems before they spread.
+short_description: Slipstream has the look of a bad influence and the habits of a stray-cat rescuer. He is fast, observant, and unusually good at reading the shape of a crisis on the move. He is not built for stand-up brawling, but he is exceptional at interception, pursuit, and thinking clearly in motion.
+skills:
+  combat: 2
+  intellect: 4
+  vigor: 1
+  charm: 2
+  mobility: 5
+passive:
+  type: tag_bonus
+  tags:
+  - pursuit
+passive_name: First on Scene
+passive_description: This hero gains a small success bonus on pursuit events.
+strengths:
+- Excellent at pursuit and rapid response
+- Strong for moving targets and time-sensitive incidents
+- High-value pick for mobility-heavy technical events
+weaknesses:
+- Low durability in dangerous prolonged situations
+- Only moderate in social-heavy events
+recommended_dispatch_uses:
+- Pursuit events
+- Fast extraction scenarios
+- Far-distance incidents that need quick interception
+role_summary: Use Slipstream when speed and smart positioning matter almost as much as the final resolution.
+roster_fit_notes: He is the roster’s Intellect + Mobility anchor and keeps travel and urgency strategically relevant.

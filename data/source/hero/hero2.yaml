@@ -1,0 +1,34 @@
+---
+id: HERO-002
+codename: Breakline
+hero_id: HERO-002
+hero_name: Mara Knox
+hero_codename: Breakline
+core_fantasy: A rough-edged frontline bruiser who absorbs danger and forces a path through collapsing situations.
+short_description: Breakline looks like a troublemaker, sounds like a troublemaker, and absolutely does not want to be anybody’s poster hero. But when something is burning, falling, or exploding, she is the one who goes in first and stays in longest. She is young, stubborn, and not subtle, but her courage is unquestionable.
+skills:
+  combat: 5
+  intellect: 1
+  vigor: 5
+  charm: 1
+  mobility: 2
+passive:
+  type: tag_bonus
+  tags:
+  - combat
+  - disaster
+passive_name: Brace Impact
+passive_description: This hero gains a small success bonus on combat or disaster events.
+strengths:
+- Excellent in combat and force-application scenarios
+- Outstanding durability for disaster and hazard events
+- Reliable anchor for dangerous rescue dispatches
+weaknesses:
+- Poor at technical or analytical problem-solving
+- Limited social flexibility
+recommended_dispatch_uses:
+- Building collapse incidents
+- Runaway vehicle stops
+- Fireline and structural rescue events
+role_summary: Use Breakline when the situation is dangerous, physical, and likely to punish fragile heroes.
+roster_fit_notes: She is the roster’s Combat + Vigor cornerstone and covers the frontline bruiser role cleanly.

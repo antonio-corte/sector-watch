@@ -1,0 +1,432 @@
+---
+scenario_id: CMB-A04
+title: Mezzanine Bodyguard
+archetype: combat
+clue_text: A raid-kitted bodyguard is single-handedly holding a jewelry store's mezzanine, dropping anyone who tries the stairs. We need one solid fighter to go up and put him down.
+slot_count: 1
+tags:
+- combat
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 7
+  intellect: 1
+  vigor: 2
+  charm: 1
+  mobility: 2
+author_intent: The player should read this as a single-primary Combat takedown — one skilled hitter is the whole answer.
+fairness_check: A bodyguard dropping attackers on a staircase plus language about going up and putting him down isolates the problem to direct fighting.
+
+---
+scenario_id: CMB-A05
+title: Serial Arsonist, Block to Block
+archetype: combat
+clue_text: A serial arsonist is sprinting block to block setting strip-mall awnings ablaze and laying out anyone who tries to stop him. We need one responder who can catch him between fires and end it.
+slot_count: 1
+tags:
+- combat
+- medium
+- clear
+- near
+- standard
+- mid
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 6
+  intellect: 2
+  vigor: 3
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as Combat + Mobility — catching him between fires and taking him down when they do.
+fairness_check: Block-to-block sprinting plus actively laying out pursuers names both Mobility to close and Combat to finish; one without the other fails.
+
+---
+scenario_id: RES-A04
+title: Flooded Senior Apartment
+archetype: rescue
+clue_text: Floodwater in a ground-floor senior apartment has risen past ankle-deep; two residents are refusing to leave their living room and shaking. The building super says the current is about to tip their furniture.
+slot_count: 2
+tags:
+- rescue
+- medium
+- moderate
+- near
+- standard
+- mid
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 2
+  vigor: 6
+  charm: 6
+  mobility: 4
+author_intent: The player should read this as Vigor + Charm — rising water around scared residents who won't leave on their own.
+fairness_check: Rising floodwater and unstable furniture name the environmental pressure (Vigor); residents 'refusing to leave' and 'shaking' name the emotional bottleneck (Charm).
+
+---
+scenario_id: RES-A05
+title: Cave-In, East Ridge
+archetype: rescue
+clue_text: A spelunker party got pinned behind a partial cave-in in the east ridge reserve. Two are injured, one is unconscious, and the map they left behind doesn't match the cavern they're actually in.
+slot_count: 2
+tags:
+- rescue
+- hard
+- moderate
+- far
+- heavy
+- mid
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: hard
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 1
+  intellect: 6
+  vigor: 7
+  charm: 3
+  mobility: 6
+author_intent: The player should read this as triple-pressure — endurance in a harsh cave, speed and traversal to reach them, and analysis to find them without a reliable map.
+fairness_check: A partial cave-in and injured party (Vigor), distant and confined terrain (Mobility), and a map that doesn't match the real cavern (Intellect) each name a distinct pressure.
+
+---
+scenario_id: RES-A06
+title: Nursing Home Siege
+archetype: rescue
+clue_text: Home invaders have barricaded themselves in a riverfront nursing facility with roughly twenty residents, a kitchen fire spreading from the cafeteria, and a resident who needs oxygen now. Every hall into the wing is controlled.
+slot_count: 3
+tags:
+- rescue
+- hard
+- tricky_but_fair
+- mid
+- heavy
+- late
+- balanced
+distance_band: mid
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: balanced
+hidden_requirements:
+  combat: 5
+  intellect: 5
+  vigor: 6
+  charm: 6
+  mobility: 5
+author_intent: The player should recognize this as genuinely broad — no single skill dominates, and a 3-hero team needs coverage across combat, analysis, endurance, empathy, and reach.
+fairness_check: Armed invaders (Combat), a spreading kitchen fire (Vigor), controlled halls to reach residents (Mobility), frightened elderly civilians (Charm), and an oxygen-critical medical issue (Intellect) each surface distinctly in the clue.
+
+---
+scenario_id: PUR-A04
+title: Escaped Lab Cheetah
+archetype: pursuit
+clue_text: An escaped lab cheetah is loose on the harbor promenade, clearing joggers off the path and sprinting toward the children's fair. We need one fast responder to corner it before it reaches the crowd.
+slot_count: 1
+tags:
+- pursuit
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 2
+  intellect: 1
+  vigor: 2
+  charm: 1
+  mobility: 8
+author_intent: The player should read this as a single-primary Mobility intercept — catching the animal before the fairground is the whole job.
+fairness_check: A sprinting animal with an explicit deadline at the children's fair and the verb 'corner' isolates the problem to closing distance.
+
+---
+scenario_id: PUR-A05
+title: Active Abduction, Meatpacking
+archetype: pursuit
+clue_text: A child abduction is active across the Meatpacking — the van has switched plates already and is headed for the tunnels. We need responders who can cut the route, board the vehicle, and get the kid out safe.
+slot_count: 2
+tags:
+- pursuit
+- medium
+- moderate
+- mid
+- standard
+- triple_pressure
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 6
+  intellect: 5
+  vigor: 2
+  charm: 2
+  mobility: 7
+author_intent: The player should read this as triple-pressure Mobility + Combat + Intellect — predict the route, close on the van, and take it without hurting the kid.
+fairness_check: Switched plates and a tunnel route (Intellect), 'cut the route' with a moving van (Mobility), and 'board the vehicle' (Combat) each flag a separate pressure.
+
+---
+scenario_id: DIS-A04
+title: Loose Girder, Construction Site
+archetype: disaster
+clue_text: A steel girder knocked loose at a construction site is pinning the foreman under a partial wall, and another worker is trapped past him. We need one strong responder to hold the girder up until crews can cut them free.
+slot_count: 1
+tags:
+- disaster
+- medium
+- clear
+- mid
+- fast
+- early
+- single_primary
+distance_band: mid
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 1
+  intellect: 2
+  vigor: 8
+  charm: 2
+  mobility: 2
+author_intent: The player should read this as a single-primary Vigor hold — one strong body keeping a structure up until others can cut people free.
+fairness_check: A loose girder, pinned workers, and the explicit request to 'hold the girder up' isolate the problem to physical endurance.
+
+---
+scenario_id: DIS-A05
+title: Burning Container Ship
+archetype: disaster
+clue_text: A container ship in the outer harbor is burning with twenty crew still aboard and bad weather moving in; the stack of containers on deck includes marked chemical cargo and the bridge hasn't responded.
+slot_count: 3
+tags:
+- disaster
+- hard
+- clear
+- far
+- heavy
+- mid
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: clear
+difficulty_tier: hard
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 7
+  charm: 3
+  mobility: 6
+author_intent: The player should read this as triple-pressure — surviving fire and weather, reaching crew across a burning vessel, and handling marked chemical cargo correctly.
+fairness_check: An active fire with weather incoming (Vigor), crew trapped aboard across a large ship (Mobility), and explicitly marked chemical cargo with an unresponsive bridge (Intellect) name three separate pressures.
+
+---
+scenario_id: DIS-A06
+title: Reeves Dam Failing
+archetype: disaster
+clue_text: The Reeves Dam is seeping badly and the spillway gates won't respond; the valley below has roughly three hundred residents still on their porches arguing with evacuation teams, and looters have started grabbing from shops downtown.
+slot_count: 3
+tags:
+- disaster
+- hard
+- moderate
+- far
+- heavy
+- late
+- balanced
+distance_band: far
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: balanced
+hidden_requirements:
+  combat: 5
+  intellect: 6
+  vigor: 6
+  charm: 6
+  mobility: 5
+author_intent: The player should see this as genuinely balanced — the dam needs analysis, the valley needs evacuation, residents need calming, looters need checking, and the scene needs endurance.
+fairness_check: Unresponsive spillway gates (Intellect), a seeping dam (Vigor), residents arguing with evac teams (Charm), three hundred people to move (Mobility), and active looters (Combat) each appear in the clue.
+
+---
+scenario_id: SOC-A04
+title: Teacher Locked in the Supply Closet
+archetype: social_negotiation
+clue_text: A veteran teacher has taken her class of nine-year-olds into the supply closet and locked the door, refusing to open it for administrators. Parents are gathering in the hall and she's asked only for a familiar voice.
+slot_count: 2
+tags:
+- social_negotiation
+- medium
+- moderate
+- near
+- standard
+- mid
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 6
+  vigor: 2
+  charm: 7
+  mobility: 2
+author_intent: The player should read this as Charm + Intellect — a familiar-sounding voice matters, but so does reading whether this is protective or escalating before acting.
+fairness_check: A teacher who 'asked only for a familiar voice' names Charm directly; the uncertain motive and the need to read it correctly before opening the door names Intellect.
+
+---
+scenario_id: SOC-A05
+title: Shouting Man, Grand Ave
+archetype: social_negotiation
+clue_text: A disheveled man is standing in the middle of the Grand Ave intersection shouting at drivers, slurring badly and listing hard to one side. Cars are honking, and he keeps grabbing at his right arm.
+slot_count: 1
+tags:
+- social_negotiation
+- medium
+- tricky_but_fair
+- mid
+- standard
+- late
+- twist_profile
+distance_band: mid
+duration_band: standard
+clarity_tier: tricky_but_fair
+difficulty_tier: medium
+preferred_shift_phase: late
+requirement_shape: twist_profile
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 4
+  charm: 4
+  mobility: 6
+author_intent: The player should catch that this isn't a drunk to talk down — it's a medical emergency to recognize and move fast, so Intellect and Mobility outrank Charm despite the archetype.
+fairness_check: Slurred speech, listing to one side, and grabbing the right arm together read as stroke signs, shifting the real bottleneck to diagnosis and quick transport rather than persuasion.
+
+---
+scenario_id: TEC-A04
+title: Hacked Medical Drone
+archetype: technical_anomaly
+clue_text: One of the city's medical-delivery drones has been hacked and is dodging through midtown traffic carrying a test payload somebody doesn't want us to read. We need a responder fast enough to catch it and smart enough to pull the payload clean.
+slot_count: 1
+tags:
+- technical_anomaly
+- medium
+- clear
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 2
+  intellect: 7
+  vigor: 2
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as Intellect + Mobility — catch a dodging drone and then safely extract its payload.
+fairness_check: Weaving through traffic and 'fast enough to catch it' flag Mobility; 'pull the payload clean' from a hacked system flags Intellect.
+
+---
+scenario_id: TEC-A05
+title: Observatory Field Spikes
+archetype: technical_anomaly
+clue_text: A research array at the old observatory ran a test that got away from them — proximity is 'like standing in a wind tunnel,' the field keeps spiking in different arcs, and no team has stayed long enough to reach the master kill.
+slot_count: 2
+tags:
+- technical_anomaly
+- hard
+- tricky_but_fair
+- far
+- heavy
+- late
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 7
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as triple-pressure Intellect + Vigor + Mobility — knowing what to do, surviving proximity, and repositioning between spikes to reach the kill switch.
+fairness_check: The 'wind tunnel' proximity names endurance (Vigor), 'spiking in different arcs' names repositioning (Mobility), and 'reach the master kill' names the analytical goal (Intellect).
+
+---
+scenario_id: TEC-A06
+title: Traffic AI Lockup
+archetype: technical_anomaly
+clue_text: The north-side traffic AI has gone into a lockup loop — lights stuck green on three arterials, tempers turning violent at the jammed intersections, a pileup blocking an ambulance, and the grid admin's override console is itself unresponsive.
+slot_count: 3
+tags:
+- technical_anomaly
+- hard
+- tricky_but_fair
+- far
+- heavy
+- late
+- balanced
+distance_band: far
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: balanced
+hidden_requirements:
+  combat: 5
+  intellect: 6
+  vigor: 5
+  charm: 5
+  mobility: 6
+author_intent: The player should recognize this as genuinely balanced — the AI needs solving, intersections need physical navigation, tempers need calming, and fights need breaking up.
+fairness_check: A locked AI grid and unresponsive override (Intellect), violent tempers at intersections (Combat), an ambulance blocked in a pileup (Vigor), three arterials to cover (Mobility), and jammed drivers needing calming (Charm) each appear distinctly.

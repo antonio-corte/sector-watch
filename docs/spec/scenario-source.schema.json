@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "clue_text",
+    "slot_count",
+    "tags",
+    "hidden_requirements"
+  ],
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "clue_text": { "type": "string" },
+    "slot_count": { "type": "number", "minimum": 1, "maximum": 3 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "hidden_requirements": {
+      "type": "object",
+      "required": ["combat", "intellect", "vigor", "charm", "mobility"]
+    }
+  }
+}

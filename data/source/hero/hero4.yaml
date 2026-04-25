@@ -1,0 +1,33 @@
+---
+id: HERO-004
+codename: Circuit
+hero_id: HERO-004
+hero_name: Mina Park
+hero_codename: Circuit
+core_fantasy: A young technical specialist who excels at decoding systems, anomalies, and infrastructure failures under pressure.
+short_description: Circuit is the kind of rookie who would rather solve the emergency than look heroic while doing it. She is analytical, precise, and quietly competitive, with a brain that locks onto patterns faster than most people can explain the problem. She is not built for direct force, but she is one of the best answers in the city when something complicated breaks.
+skills:
+  combat: 1
+  intellect: 5
+  vigor: 2
+  charm: 3
+  mobility: 1
+passive:
+  type: tag_bonus
+  tags:
+  - technical_anomaly
+passive_name: Systems Fluency
+passive_description: This hero gains a small success bonus on technical anomaly events.
+strengths:
+- Excellent in technical and deduction-heavy incidents
+- Strong support for social/technical mixed dispatches
+- Useful whenever clues imply malfunction, sabotage, or unstable systems
+weaknesses:
+- Poor in direct combat
+- Only average under heavy physical danger
+recommended_dispatch_uses:
+- Power grid failures
+- Bomb disarm and infrastructure crises
+- Strange anomaly or lab-related incidents
+role_summary: Use Circuit when the problem is more complicated than it first appears.
+roster_fit_notes: She gives the roster a dedicated technical specialist without overlapping too heavily with Slipstream’s fast-response role.

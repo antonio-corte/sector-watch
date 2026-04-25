@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": ["id", "codename", "skills", "passive"],
+  "properties": {
+    "id": { "type": "string" },
+    "codename": { "type": "string" },
+    "skills": {
+      "type": "object",
+      "properties": {
+        "combat": { "type": "number", "minimum": 1, "maximum": 10 },
+        "intellect": { "type": "number", "minimum": 1, "maximum": 10 },
+        "vigor": { "type": "number", "minimum": 1, "maximum": 10 },
+        "charm": { "type": "number", "minimum": 1, "maximum": 10 },
+        "mobility": { "type": "number", "minimum": 1, "maximum": 10 }
+      },
+      "required": ["combat", "intellect", "vigor", "charm", "mobility"]
+    },
+    "passive": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

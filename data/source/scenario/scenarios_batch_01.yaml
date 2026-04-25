@@ -1,0 +1,171 @@
+---
+scenario_id: CMB-A01
+title: Armored Gunman, Bank Lobby
+archetype: combat
+clue_text: An armored gunman has barricaded a bank lobby, firing on officers and trapping several employees. Response teams need someone to breach the line and take him down before he panics.
+slot_count: 1
+tags:
+- combat
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 7
+  intellect: 1
+  vigor: 3
+  charm: 1
+  mobility: 2
+author_intent: The player should read this as primarily Combat with modest Vigor support — a direct takedown against a dug-in armed threat.
+fairness_check: The clue names an armored gunman, active fire, and an explicit need to breach and subdue, which all point cleanly at Combat as the dominant skill.
+
+---
+scenario_id: PUR-A01
+title: Rooftop Runner
+archetype: pursuit
+clue_text: A parkour thief is tearing across rooftops three blocks from HQ with a stolen server drive. We need one responder fast enough to close the gap and bring them down clean.
+slot_count: 1
+tags:
+- pursuit
+- easy
+- clear
+- near
+- fast
+- early
+- dual_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 5
+  intellect: 2
+  vigor: 2
+  charm: 1
+  mobility: 7
+author_intent: The player should read this as a Mobility + Combat solo pursuit where closing the gap matters first and subduing matters second.
+fairness_check: Rooftop movement, block-scale distance, and the phrases 'close the gap' and 'bring them down' flag Mobility primary with Combat support.
+
+---
+scenario_id: SOC-A01
+title: Ninth-Floor Ledge
+archetype: social_negotiation
+clue_text: A distraught engineer on the ninth-floor ledge of her office tower is threatening to jump, shouting at responders and refusing to let anyone approach. She keeps repeating a coworker's name.
+slot_count: 2
+tags:
+- social_negotiation
+- medium
+- moderate
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 2
+  intellect: 6
+  vigor: 3
+  charm: 8
+  mobility: 2
+author_intent: The player should read this as Charm-dominant with an Intellect assist to interpret why the subject is spiraling.
+fairness_check: Distress, refusal to be approached, and a repeated name together point at de-escalation (Charm) and observation (Intellect), not physical intervention.
+
+---
+scenario_id: TEC-A01
+title: Overheating Comms Array
+archetype: technical_anomaly
+clue_text: A rooftop comms array at the port district is overheating and emitting pulses that scramble vehicle electronics within a growing radius. Cars are stalling on the waterfront ramp as the field expands.
+slot_count: 2
+tags:
+- technical_anomaly
+- medium
+- moderate
+- far
+- standard
+- mid
+- dual_primary
+distance_band: far
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 8
+  vigor: 4
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as high Intellect for the device plus Mobility to work inside an expanding hazard field.
+fairness_check: An overheating array with a growing disruption radius signals analytical disable (Intellect) and agile approach (Mobility) rather than negotiation or combat.
+
+---
+scenario_id: DIS-A01
+title: Chemical Plant Collapse
+archetype: disaster
+clue_text: Smoke is pouring from a chemical plant downtown. Partial collapse on the east wing, three workers trapped past a failing pressure valve, and the sprinkler control panel is locked out. Clock is tight.
+slot_count: 3
+tags:
+- disaster
+- medium
+- moderate
+- mid
+- standard
+- triple_pressure
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 2
+  intellect: 6
+  vigor: 8
+  charm: 3
+  mobility: 6
+author_intent: 'The player should recognize three roughly co-equal pressures: Vigor to operate inside collapse and smoke, Intellect for the controls, and Mobility to reach the trapped workers in time.'
+fairness_check: Partial collapse (Vigor), a locked control panel and failing valve (Intellect), and trapped workers behind hazards (Mobility) each appear as separately named pressures in the clue.
+
+---
+scenario_id: RES-A01
+title: Grounded Ferry in Squall
+archetype: rescue
+clue_text: A commuter ferry has run aground in a squall outside the harbor. Passengers are huddled on the listing deck, refusing to board the coast guard rafts and screaming that the crew is lying about the hull.
+slot_count: 2
+tags:
+- rescue
+- hard
+- tricky_but_fair
+- far
+- heavy
+- late
+- twist_profile
+distance_band: far
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: twist_profile
+hidden_requirements:
+  combat: 2
+  intellect: 4
+  vigor: 6
+  charm: 8
+  mobility: 5
+author_intent: The player should catch that the real bottleneck is passenger mistrust, not extraction mechanics — making Charm dominant above the expected Vigor/Mobility rescue lean.
+fairness_check: The clue explicitly says passengers are refusing the rafts and accusing the crew of lying; that refusal is the named obstacle, signaling Charm as the primary need even within a rescue frame.

@@ -1,0 +1,33 @@
+---
+id: HERO-001
+codename: Daystar
+hero_id: HERO-001
+hero_name: Aurelia Vale
+hero_codename: Daystar
+core_fantasy: A polished young public hero who calms chaos, reassures civilians, and keeps fragile situations from spiraling.
+short_description: Daystar is a bright, idealistic rookie who looks exactly like the kind of hero the city wants to believe in. She is poised under scrutiny, naturally comforting in a crisis, and surprisingly sharp when a situation requires careful judgment. She is still inexperienced in direct confrontation, but she excels when panic, confusion, or public trust are at the center of the problem.
+skills:
+  combat: 1
+  intellect: 3
+  vigor: 2
+  charm: 5
+  mobility: 2
+passive:
+  type: tag_bonus
+  tags:
+  - social_negotiation
+passive_name: Steady Presence
+passive_description: This hero gains a small success bonus on social negotiation events.
+strengths:
+- Excellent at de-escalation and public-facing incidents
+- Strong at clue interpretation where empathy and judgment matter
+- Reliable support for social or delicate multi-hero dispatches
+weaknesses:
+- Weak in direct combat-heavy incidents
+- Not built to endure prolonged danger zones alone
+recommended_dispatch_uses:
+- Hostage standoffs
+- Crowd panic events
+- Public reassurance during unstable rescues
+role_summary: Use Daystar when the human side of the emergency matters as much as the physical threat.
+roster_fit_notes: She is the roster’s strongest Charm anchor and gives the alpha build a clear negotiator/public-symbol role.

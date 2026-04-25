@@ -1,0 +1,345 @@
+---
+scenario_id: CMB-A02
+title: Empowered Brawler at the Gym
+archetype: combat
+clue_text: A juiced street fighter is wrecking a corner gym, throwing patrons through windows. Local PD wants someone in there now to put him down before he kills anyone.
+slot_count: 1
+tags:
+- combat
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 7
+  intellect: 1
+  vigor: 2
+  charm: 2
+  mobility: 2
+author_intent: The player should read this as a single-primary Combat takedown — one strong fighter is the whole answer.
+fairness_check: The clue names destructive violence in progress and an explicit call to put the threat down, with no mention of dialogue, terrain, or technical complication.
+
+---
+scenario_id: CMB-A03
+title: Nightclub Crew Brawl
+archetype: combat
+clue_text: Two rival crews are brawling outside a nightclub, around fifteen people swinging chains and bottles. We need a pair who can wade in, take hits, and break up the worst of it before someone dies.
+slot_count: 2
+tags:
+- combat
+- easy
+- clear
+- near
+- standard
+- early
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 6
+  intellect: 2
+  vigor: 6
+  charm: 1
+  mobility: 3
+author_intent: The player should read this as Combat + Vigor — multiple opponents and a sustained brawl mean fighting matters but absorbing punishment matters too.
+fairness_check: Fifteen brawlers with chains and bottles plus the language about wading in and taking hits jointly flag Combat to fight and Vigor to endure.
+
+---
+scenario_id: RES-A02
+title: Failing Scaffold Above Traffic
+archetype: rescue
+clue_text: A construction scaffold has buckled on the east side; two workers are dangling from harnesses above traffic and the rigging is groaning. Get them off the wires before the rest comes down.
+slot_count: 2
+tags:
+- rescue
+- easy
+- clear
+- mid
+- standard
+- early
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 3
+  vigor: 7
+  charm: 2
+  mobility: 6
+author_intent: The player should read this as Vigor + Mobility — heroes need to operate above traffic on failing rigging and physically extract the workers.
+fairness_check: A buckled scaffold and groaning rigging signal hazardous-structure work (Vigor); workers dangling above traffic signal reach-and-retrieve (Mobility).
+
+---
+scenario_id: RES-A03
+title: Child on the Subway Vent
+archetype: rescue
+clue_text: A child has climbed onto the rim of an open subway vent two blocks from HQ and frozen. The drop is real, the kid is sobbing, and transit can't shut traffic on the line below.
+slot_count: 2
+tags:
+- rescue
+- easy
+- clear
+- near
+- standard
+- early
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 2
+  vigor: 6
+  charm: 6
+  mobility: 4
+author_intent: The player should read this as Charm + Vigor — a frozen, sobbing child has to be talked off the edge while responders work over an open drop with live trains beneath.
+fairness_check: A sobbing child at a real drop with traffic still moving below names both the emotional bottleneck (Charm) and the dangerous footing (Vigor).
+
+---
+scenario_id: PUR-A02
+title: Speed-Augmented Courier
+archetype: pursuit
+clue_text: A speed-augmented courier is sprinting north on Sixth with a sealed evidence packet, leaving lanes of cyclists down behind him. We need one fast responder to overtake him before the river crossing.
+slot_count: 1
+tags:
+- pursuit
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 2
+  intellect: 1
+  vigor: 2
+  charm: 1
+  mobility: 8
+author_intent: The player should read this as a single-primary Mobility intercept — closing distance before the bridge is the whole job.
+fairness_check: Speed-augmented sprint, an explicit deadline at the river crossing, and the verb 'overtake' all point to closing distance, with no hint of a fight or a puzzle at the end.
+
+---
+scenario_id: PUR-A03
+title: Heist Driver, Surface Streets
+archetype: pursuit
+clue_text: A driver from this morning's cargo heist is running surface streets, doubling back through alleys and switching cars. We need responders who can read the route and cut him off before he reaches the freeway.
+slot_count: 2
+tags:
+- pursuit
+- medium
+- moderate
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 3
+  intellect: 6
+  vigor: 2
+  charm: 1
+  mobility: 7
+author_intent: The player should read this as Mobility + Intellect — predicting the route is as important as catching the car.
+fairness_check: Doubling back, switching cars, and the phrase 'read the route' flag the deduction layer (Intellect) on top of straightforward pursuit (Mobility).
+
+---
+scenario_id: DIS-A02
+title: Ruptured Gas Main, Midtown
+archetype: disaster
+clue_text: A natural gas main has ruptured under a midtown intersection. Crews evacuated the block, but the leak is still feeding and the manual shutoff is in a flooded utility vault — and the readout panel is shorted.
+slot_count: 2
+tags:
+- disaster
+- easy
+- clear
+- mid
+- heavy
+- early
+- dual_primary
+distance_band: mid
+duration_band: heavy
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 6
+  vigor: 7
+  charm: 2
+  mobility: 3
+author_intent: The player should read this as Vigor + Intellect — operate inside a live-gas, flooded environment while working a damaged shutoff correctly.
+fairness_check: A live gas main and a flooded vault signal Vigor for the environment; a manual shutoff and a shorted readout panel signal Intellect to operate it correctly.
+
+---
+scenario_id: DIS-A03
+title: Train Derailment on the Slope
+archetype: disaster
+clue_text: A train derailment outside the city has started a brushfire on the embankment; the conductor and several passengers are trapped in two cars, one tilting toward the slope. Fire crews are still twenty minutes out.
+slot_count: 3
+tags:
+- disaster
+- medium
+- moderate
+- far
+- heavy
+- mid
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 2
+  intellect: 6
+  vigor: 7
+  charm: 4
+  mobility: 6
+author_intent: The player should read this as triple-pressure — Vigor for fire and derailment, Mobility for trapped-passenger extraction at distance, and Intellect to handle the tilting car safely.
+fairness_check: 'Brushfire, trapped passengers in tilting cars, and explicit fire-crew delay name three separate pressures: surviving the scene (Vigor), reaching and extracting people (Mobility), and stabilizing a precarious wreck (Intellect).'
+
+---
+scenario_id: SOC-A02
+title: Pharmacy Office Standoff
+archetype: social_negotiation
+clue_text: A first-time shoplifter has locked herself in the back office of a corner pharmacy and is sobbing that her kid is in the car. She's asked twice to talk to someone before she does anything stupid.
+slot_count: 1
+tags:
+- social_negotiation
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 1
+  intellect: 2
+  vigor: 2
+  charm: 8
+  mobility: 1
+author_intent: The player should read this as a single-primary Charm scene — the entire job is talking her down before she escalates.
+fairness_check: A crying first-time offender who explicitly asks to talk and references her child names empathy and de-escalation as the whole solution; no force, distance, or technical pressure appears.
+
+---
+scenario_id: SOC-A03
+title: Layoff Protest at the Plant Gate
+archetype: social_negotiation
+clue_text: A factory layoff protest at the plant gate has turned heated; a few workers are pushing the line and management has called in private security. We need responders who can hold the line without making it worse.
+slot_count: 2
+tags:
+- social_negotiation
+- medium
+- moderate
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 2
+  intellect: 4
+  vigor: 6
+  charm: 7
+  mobility: 3
+author_intent: The player should read this as Charm + Vigor — defuse a heated crowd while physically holding the line as it pushes.
+fairness_check: A heated protest with workers actively pushing names both the emotional defuse (Charm) and the physical containment (Vigor) without inviting force as the answer.
+
+---
+scenario_id: TEC-A02
+title: Containment Console Feedback Loop
+archetype: technical_anomaly
+clue_text: A research lab's containment console is locked into a feedback loop that's slowly raising the chamber pressure. The lead scientist evacuated and left the override key, but no one on-site can read the schematic.
+slot_count: 1
+tags:
+- technical_anomaly
+- easy
+- clear
+- mid
+- standard
+- early
+- single_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 1
+  intellect: 8
+  vigor: 2
+  charm: 1
+  mobility: 3
+author_intent: The player should read this as a single-primary Intellect puzzle — the danger is slow, the schematic is the bottleneck.
+fairness_check: A locked feedback loop, an override key already in hand, and an evacuated lab with no one able to read the schematic isolate the problem to analytical knowledge.
+
+---
+scenario_id: TEC-A03
+title: Drone Swarm at the Wind Farm
+archetype: technical_anomaly
+clue_text: A drone swarm out at the wind farm is colliding with the turbines and re-routing in patterns operators don't recognize. We need responders who can map the swarm logic and reposition the worst-hit blades.
+slot_count: 2
+tags:
+- technical_anomaly
+- medium
+- moderate
+- far
+- standard
+- mid
+- dual_primary
+distance_band: far
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 4
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as Intellect + Mobility — decode the swarm pattern while physically repositioning to the worst turbines at distance.
+fairness_check: Unrecognized swarm patterns and the phrase 'map the swarm logic' flag Intellect; 'reposition the worst-hit blades' across a wind farm flags Mobility.

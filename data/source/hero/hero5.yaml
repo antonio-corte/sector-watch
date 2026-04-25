@@ -1,0 +1,33 @@
+---
+id: HERO-005
+codename: Harbor
+hero_id: HERO-005
+hero_name: Jonah Reed
+hero_codename: Harbor
+core_fantasy: A dependable rescue-first protector who stabilizes dangerous situations and keeps civilians safe under pressure.
+short_description: Harbor is less flashy than most rookies and more reassuring than he looks. He naturally steps into the role of shield, escort, and steady hand, especially when people are hurt or trapped. He is not especially fast and not especially glamorous, but he makes messy rescue situations feel survivable.
+skills:
+  combat: 2
+  intellect: 2
+  vigor: 5
+  charm: 4
+  mobility: 1
+passive:
+  type: tag_bonus
+  tags:
+  - rescue
+passive_name: Calming Hands
+passive_description: This hero gains a small success bonus on rescue events.
+strengths:
+- Excellent for rescue and evacuation scenarios
+- High durability with strong civilian-facing value
+- Pairs well with both bruisers and negotiators
+weaknesses:
+- Slow on distant incidents
+- Limited value in pursuit-heavy situations
+recommended_dispatch_uses:
+- Mass evacuation events
+- Medical or injury-heavy rescues
+- Trapped civilian incidents
+role_summary: Use Harbor when keeping people alive and stable is the top priority.
+roster_fit_notes: He strengthens the rescue/disaster side of the roster and adds a sturdier Charm profile that differs from Daystar’s public-hero style.

@@ -1,0 +1,430 @@
+---
+scenario_id: CMB-A06
+title: Fight Ring Extraction
+archetype: combat
+clue_text: An underground fight ring operating out of a condemned warehouse has grabbed a journalist who was documenting them; they're making her watch the bouts and flooring anyone who approaches. We need two who can fight in past the door crew and get her out without getting pinned against the ring.
+slot_count: 2
+tags:
+- combat
+- medium
+- moderate
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 7
+  intellect: 3
+  vigor: 3
+  charm: 2
+  mobility: 6
+author_intent: The player should read this as Combat + Mobility — punch through the door crew and move a civilian out cleanly without being cornered.
+fairness_check: A door crew that floors anyone who approaches (Combat) plus 'get her out without getting pinned against the ring' (Mobility) names both pressures explicitly.
+
+---
+scenario_id: CMB-A07
+title: Augmented Mercenary, Hoyt Street Platform
+archetype: combat
+clue_text: A heavily cybernetic mercenary just put three transit officers on the deck of the Hoyt Street platform and is standing over them daring the next wave. We need two who can take a hit and put him down before the inbound train unloads a full rush-hour crowd.
+slot_count: 2
+tags:
+- combat
+- medium
+- clear
+- near
+- standard
+- mid
+- dual_primary
+distance_band: near
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 7
+  intellect: 2
+  vigor: 6
+  charm: 1
+  mobility: 3
+author_intent: The player should read this as Combat + Vigor — a skilled, hard-hitting enemy requires both the punch to finish him and the durability to absorb what he lands first.
+fairness_check: Three officers already down and the phrase 'take a hit' name Vigor directly; a cybernetic mercenary standing over them names Combat.
+
+---
+scenario_id: CMB-A08
+title: Masked Duelist at the Rothwell Gala
+archetype: combat
+clue_text: A masked figure in fencing gear has already cut down two guards at the Rothwell gala and formally challenged Senator Hale on the ballroom floor. The senator won't leave, the crowd is dense and filming, and the challenger keeps gesturing at the pillars like they're rigged.
+slot_count: 3
+tags:
+- combat
+- hard
+- tricky_but_fair
+- mid
+- heavy
+- late
+- triple_pressure
+distance_band: mid
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 7
+  intellect: 6
+  vigor: 3
+  charm: 6
+  mobility: 4
+author_intent: The player should read this as triple-pressure Combat + Intellect + Charm — the duelist has to be taken down, the pillar threat has to be assessed before committing, and the dense crowd has to be moved without a panic.
+fairness_check: The duelist with kills already (Combat), gestured-at pillars that 'may be rigged' (Intellect), and a dense filming crowd with a senator who refuses to leave (Charm) each surface as a distinct pressure.
+
+---
+scenario_id: RES-A07
+title: Flooded Shaft at Blackridge Mine
+archetype: rescue
+clue_text: Water's rising fast in the Number Four shaft at the old Blackridge mine — four miners are stuck past the second junction, methane pockets are venting on the approach, and the lift motor is cooked.
+slot_count: 3
+tags:
+- rescue
+- hard
+- moderate
+- far
+- heavy
+- mid
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: hard
+preferred_shift_phase: mid
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 1
+  intellect: 6
+  vigor: 7
+  charm: 3
+  mobility: 7
+author_intent: The player should read this as triple-pressure Vigor + Mobility + Intellect — survive water and methane, descend without the lift, and route correctly around pockets.
+fairness_check: Rising water and methane (Vigor), a dead lift past the second junction (Mobility), and methane vents that have to be routed around correctly (Intellect) each appear distinctly.
+
+---
+scenario_id: RES-A08
+title: ICU Wing Hostage Standoff
+archetype: rescue
+clue_text: An armed grievance shooter has locked down the St. Aurelius ICU wing — twelve critical patients can't be moved, the gunman is sobbing and pacing, a pediatric case is crashing on a ventilator that needs a power reset, and the exit routes run past his sight lines.
+slot_count: 3
+tags:
+- rescue
+- hard
+- tricky_but_fair
+- mid
+- heavy
+- late
+- balanced
+distance_band: mid
+duration_band: heavy
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: balanced
+hidden_requirements:
+  combat: 5
+  intellect: 6
+  vigor: 5
+  charm: 6
+  mobility: 6
+author_intent: The player should recognize this as genuinely balanced — no skill dominates and a 3-hero team needs coverage across the gunman, the ventilator, the patients who can't be moved, the emotional spiral, and the sight-line geometry.
+fairness_check: An armed shooter (Combat), a ventilator that needs a correct power reset (Intellect), critical patients who can't be moved (Vigor), a sobbing pacing gunman (Charm), and exit routes past his sight lines (Mobility) each appear distinctly.
+
+---
+scenario_id: PUR-A06
+title: Cartel Speedboat on the Hudson
+archetype: pursuit
+clue_text: A cartel speedboat is tearing south on the Hudson with a kidnapped executive in the bow cabin, cutting for open water. We need two who can close the gap and board the deck without dumping her into the river.
+slot_count: 2
+tags:
+- pursuit
+- medium
+- clear
+- mid
+- fast
+- dual_primary
+distance_band: mid
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 5
+  intellect: 2
+  vigor: 3
+  charm: 1
+  mobility: 8
+author_intent: The player should read this as Mobility + Combat — catch a boat running for open water, then board and subdue the crew without tossing the hostage.
+fairness_check: A speedboat making for open water (Mobility) and a cartel crew to fight through to reach the bow cabin (Combat) each appear explicitly.
+
+---
+scenario_id: PUR-A07
+title: Three Runners After the Courthouse Bomb
+archetype: pursuit
+clue_text: Three people just bombed the courthouse loading dock and split across the rooftop network — one toward the metro vents, one toward the bridge cables, one circling back toward a parked van two blocks out. We can't catch all three without guessing wrong.
+slot_count: 3
+tags:
+- pursuit
+- hard
+- tricky_but_fair
+- mid
+- standard
+- late
+- triple_pressure
+distance_band: mid
+duration_band: standard
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 4
+  intellect: 7
+  vigor: 3
+  charm: 1
+  mobility: 8
+author_intent: The player should read this as triple-pressure Mobility + Intellect + Combat — decide who to chase based on the escape vectors, close the distance across rooftops, and subdue at the end.
+fairness_check: Three runners split across rooftops (Mobility), three diverging destinations that can't all be caught (Intellect), and each still being a runner who will resist at capture (Combat) each appear distinctly.
+
+---
+scenario_id: PUR-A08
+title: Glider Thief, Riverside Museum
+archetype: pursuit
+clue_text: A thief just jumped from the Riverside Museum roof on a motorized paraglider with a marked artifact and is banking low over the park. We need one fast responder to bring them down before they clear the treeline.
+slot_count: 1
+tags:
+- pursuit
+- easy
+- clear
+- near
+- fast
+- early
+- single_primary
+distance_band: near
+duration_band: fast
+clarity_tier: clear
+difficulty_tier: easy
+preferred_shift_phase: early
+requirement_shape: single_primary
+hidden_requirements:
+  combat: 2
+  intellect: 1
+  vigor: 2
+  charm: 1
+  mobility: 8
+author_intent: The player should read this as a single-primary Mobility intercept — closing distance before the treeline is the whole job.
+fairness_check: A low-altitude glider, an explicit deadline at the treeline, and 'bring them down' isolate the problem to closing distance.
+
+---
+scenario_id: DIS-A07
+title: Monorail Collision Over 42nd
+archetype: disaster
+clue_text: Two monorail cars slammed into each other above 42nd and are dangling from the track at a forty-degree angle. Seventy passengers are still inside, a gas line running along the track is leaking, and the emergency brake override is buried in the lead car's shattered console.
+slot_count: 3
+tags:
+- disaster
+- hard
+- moderate
+- far
+- heavy
+- late
+- triple_pressure
+distance_band: far
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: triple_pressure
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 6
+  charm: 3
+  mobility: 7
+author_intent: The player should read this as triple-pressure Intellect + Vigor + Mobility — a shattered console to operate, tilting cars over a gas leak to survive, and trapped passengers across both cars to reach.
+fairness_check: A shattered override console (Intellect), tilting cars over a gas leak (Vigor), and seventy passengers across two cars at height (Mobility) each appear distinctly.
+
+---
+scenario_id: DIS-A08
+title: Tanker Plume at Whitmore Middle School
+archetype: disaster
+clue_text: A chemical tanker jackknifed on the Route 9 off-ramp next to Whitmore Middle School and is venting a yellow plume downwind. The driver's slumped at the wheel, and the shutoff valve is under the ruptured fuel panel.
+slot_count: 2
+tags:
+- disaster
+- medium
+- clear
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 7
+  vigor: 6
+  charm: 2
+  mobility: 3
+author_intent: The player should read this as Intellect + Vigor — work a shutoff buried behind a ruptured panel correctly, while surviving a toxic plume with an unconscious driver to extract.
+fairness_check: A shutoff under a ruptured fuel panel (Intellect) and a yellow plume with a slumped driver (Vigor) each appear explicitly.
+
+---
+scenario_id: SOC-A06
+title: Widower at the Council Chambers
+archetype: social_negotiation
+clue_text: A man whose wife died waiting in an ER hallway last month has brought a service pistol into the public gallery of the city council and is reading her name off a list. He hasn't raised the gun yet, but he's asked three times if the commissioner is coming.
+slot_count: 2
+tags:
+- social_negotiation
+- medium
+- moderate
+- mid
+- standard
+- late
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: late
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 2
+  intellect: 6
+  vigor: 2
+  charm: 7
+  mobility: 2
+author_intent: The player should read this as Charm + Intellect — meet his grief squarely and correctly identify the actual ask beneath it before he decides the answer is the pistol.
+fairness_check: A grieving widower reading a dead wife's name (Charm) and a specific repeated ask for the commissioner (Intellect, for reading what he actually wants) name both pressures without inviting force.
+
+---
+scenario_id: SOC-A07
+title: Concert Crowd, Headliner Cancelled
+archetype: social_negotiation
+clue_text: The headliner at the Vista Park concert just cancelled ten minutes before the set. Twenty thousand fans are pushing the barriers, private security is panicking, a small fire has started in the beer tent, and somebody is yelling that the merch booth is giving out cash refunds.
+slot_count: 3
+tags:
+- social_negotiation
+- hard
+- moderate
+- near
+- heavy
+- late
+- balanced
+distance_band: near
+duration_band: heavy
+clarity_tier: moderate
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: balanced
+hidden_requirements:
+  combat: 5
+  intellect: 5
+  vigor: 6
+  charm: 6
+  mobility: 5
+author_intent: The player should see this as genuinely balanced — a crowd to calm, barriers being physically pushed, panicky security that can itself escalate, a fire, a dangerous rumor to counter, and a venue-scale footprint to cover.
+fairness_check: Angry twenty-thousand crowd (Charm), pushed barriers and an active fire (Vigor), panicky security that could lash out (Combat), a cash-refund rumor to verify and counter (Intellect), and venue-scale coverage (Mobility) each appear distinctly.
+
+---
+scenario_id: SOC-A08
+title: Harrow Bridge Jumper Call
+archetype: social_negotiation
+clue_text: A caller says a man is standing on the Harrow Bridge railing threatening to jump. He's facing the water, not reacting to passing cars, and his phone is balanced facedown on the rail beside him. Intake flagged it — the jumper call came from the same number.
+slot_count: 1
+tags:
+- social_negotiation
+- hard
+- tricky_but_fair
+- far
+- standard
+- late
+- twist_profile
+distance_band: far
+duration_band: standard
+clarity_tier: tricky_but_fair
+difficulty_tier: hard
+preferred_shift_phase: late
+requirement_shape: twist_profile
+hidden_requirements:
+  combat: 3
+  intellect: 8
+  vigor: 3
+  charm: 3
+  mobility: 6
+author_intent: The player should catch that this reads like a Charm negotiation but is almost certainly a staged diversion — the real bottleneck is recognizing the setup and redirecting fast, so Intellect and Mobility outrank Charm despite the archetype.
+fairness_check: The jumper call came from the subject's own number, he isn't reacting to ambient stimuli, and the phone is deliberately facedown on the rail. Three independent signals point at a decoy rather than a genuine crisis.
+
+---
+scenario_id: TEC-A07
+title: Rideshare Fleet Lockstep
+archetype: technical_anomaly
+clue_text: Two hundred autonomous rideshare cars have gone into lockstep and are converging on an empty lot in the warehouse district at exactly the speed limit. Dispatch command can't override them, and the fleet's control code is routing through a server farm two counties out.
+slot_count: 2
+tags:
+- technical_anomaly
+- medium
+- moderate
+- far
+- standard
+- mid
+- dual_primary
+distance_band: far
+duration_band: standard
+clarity_tier: moderate
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 1
+  intellect: 8
+  vigor: 2
+  charm: 1
+  mobility: 6
+author_intent: The player should read this as Intellect + Mobility — trace and break the control chain, and physically reach the distant server farm that hosts it.
+fairness_check: Fleet lockstep with an overridden dispatch command (Intellect) and a server farm two counties out (Mobility) each appear explicitly.
+
+---
+scenario_id: TEC-A08
+title: Final Hour Loudspeaker Hijack
+archetype: technical_anomaly
+clue_text: A group calling itself the Final Hour has hijacked the city's emergency loudspeaker network and is broadcasting a countdown in three languages across four boroughs. Telecom can't cut the signal from their side — the broadcast uplink is physically inside the unstaffed Ridgepark repeater tower.
+slot_count: 2
+tags:
+- technical_anomaly
+- medium
+- clear
+- mid
+- standard
+- dual_primary
+distance_band: mid
+duration_band: standard
+clarity_tier: clear
+difficulty_tier: medium
+preferred_shift_phase: mid
+requirement_shape: dual_primary
+hidden_requirements:
+  combat: 2
+  intellect: 7
+  vigor: 2
+  charm: 3
+  mobility: 6
+author_intent: The player should read this as Intellect + Mobility — reach the physical repeater tower and then kill the uplink correctly without bricking the city's emergency system in the process.
+fairness_check: A hijacked uplink that telecom can't cut remotely (Intellect) and a physically distant repeater tower as the only access point (Mobility) each appear explicitly.

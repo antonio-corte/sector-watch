@@ -1,0 +1,35 @@
+---
+id: HERO-006
+codename: Relay
+hero_id: HERO-006
+hero_name: Tessa Quill
+hero_codename: Relay
+core_fantasy: A versatile team-oriented responder who is never the obvious best pick alone but improves almost any multi-hero dispatch.
+short_description: Relay is adaptable, quick-thinking, and unusually good at fitting herself around other people’s strengths. She is not the strongest, smartest, or fastest hero on the roster, but she understands tempo and teamwork better than most rookies. In a game about assembling the right response, that makes her quietly valuable.
+skills:
+  combat: 3
+  intellect: 3
+  vigor: 2
+  charm: 2
+  mobility: 3
+passive:
+  type: tag_bonus
+  tags:
+  - dual_primary
+  - triple_pressure
+  - balanced
+passive_name: Drafting
+passive_description: This hero gains a small success bonus on dual-primary, triple-pressure, or balanced events.
+strengths:
+- Flexible pick for uncertain clues
+- Good support piece in two-hero and three-hero teams
+- Strong at covering gaps without dominating a role
+weaknesses:
+- Rarely the single best answer to a specialized event
+- Less explosive than the roster’s dedicated anchors
+recommended_dispatch_uses:
+- Mixed-signal incidents
+- Backup for uncertain dispatches
+- Team-based responses with split demands
+role_summary: Use Relay when you need flexibility, coverage, and smoother team performance instead of a single extreme strength.
+roster_fit_notes: She fills the all-rounder slot the template asks for without flattening roster identity or overshadowing specialists.
