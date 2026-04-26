@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "build:content": "node scripts/transform-content.ts",
     "validate-content": "node scripts/validate-content.ts"
   },
   "dependencies": {

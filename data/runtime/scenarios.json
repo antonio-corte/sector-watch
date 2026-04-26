@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "CMB-A01",
+    "clueText": "An armored gunman has barricaded a bank lobby, firing on officers and trapping several employees. Response teams need someone to breach the line and take him down before he panics.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "combat",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 7,
+      "intellect": 1,
+      "vigor": 3,
+      "charm": 1,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "CMB-A02",
+    "clueText": "A juiced street fighter is wrecking a corner gym, throwing patrons through windows. Local PD wants someone in there now to put him down before he kills anyone.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "combat",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 7,
+      "intellect": 1,
+      "vigor": 2,
+      "charm": 2,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "CMB-A03",
+    "clueText": "Two rival crews are brawling outside a nightclub, around fifteen people swinging chains and bottles. We need a pair who can wade in, take hits, and break up the worst of it before someone dies.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "combat",
+      "dual_primary",
+      "early",
+      "easy",
+      "near",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 6,
+      "intellect": 2,
+      "vigor": 6,
+      "charm": 1,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "CMB-A04",
+    "clueText": "A raid-kitted bodyguard is single-handedly holding a jewelry store's mezzanine, dropping anyone who tries the stairs. We need one solid fighter to go up and put him down.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "combat",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 7,
+      "intellect": 1,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "CMB-A05",
+    "clueText": "A serial arsonist is sprinting block to block setting strip-mall awnings ablaze and laying out anyone who tries to stop him. We need one responder who can catch him between fires and end it.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "combat",
+      "dual_primary",
+      "medium",
+      "mid",
+      "near",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 6,
+      "intellect": 2,
+      "vigor": 3,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "CMB-A06",
+    "clueText": "An underground fight ring operating out of a condemned warehouse has grabbed a journalist who was documenting them; they're making her watch the bouts and flooring anyone who approaches. We need two who can fight in past the door crew and get her out without getting pinned against the ring.",
+    "slotCount": 2,
+    "tags": [
+      "combat",
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 7,
+      "intellect": 3,
+      "vigor": 3,
+      "charm": 2,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "CMB-A07",
+    "clueText": "A heavily cybernetic mercenary just put three transit officers on the deck of the Hoyt Street platform and is standing over them daring the next wave. We need two who can take a hit and put him down before the inbound train unloads a full rush-hour crowd.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "combat",
+      "dual_primary",
+      "medium",
+      "mid",
+      "near",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 7,
+      "intellect": 2,
+      "vigor": 6,
+      "charm": 1,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "CMB-A08",
+    "clueText": "A masked figure in fencing gear has already cut down two guards at the Rothwell gala and formally challenged Senator Hale on the ballroom floor. The senator won't leave, the crowd is dense and filming, and the challenger keeps gesturing at the pillars like they're rigged.",
+    "slotCount": 3,
+    "tags": [
+      "combat",
+      "hard",
+      "heavy",
+      "late",
+      "mid",
+      "tricky_but_fair",
+      "triple_pressure"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 7,
+      "intellect": 6,
+      "vigor": 3,
+      "charm": 6,
+      "mobility": 4
+    }
+  },
+  {
+    "id": "DIS-A01",
+    "clueText": "Smoke is pouring from a chemical plant downtown. Partial collapse on the east wing, three workers trapped past a failing pressure valve, and the sprinkler control panel is locked out. Clock is tight.",
+    "slotCount": 3,
+    "tags": [
+      "disaster",
+      "medium",
+      "mid",
+      "moderate",
+      "standard",
+      "triple_pressure"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 6,
+      "vigor": 8,
+      "charm": 3,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "DIS-A02",
+    "clueText": "A natural gas main has ruptured under a midtown intersection. Crews evacuated the block, but the leak is still feeding and the manual shutoff is in a flooded utility vault — and the readout panel is shorted.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "disaster",
+      "dual_primary",
+      "early",
+      "easy",
+      "heavy",
+      "mid"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 1,
+      "intellect": 6,
+      "vigor": 7,
+      "charm": 2,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "DIS-A03",
+    "clueText": "A train derailment outside the city has started a brushfire on the embankment; the conductor and several passengers are trapped in two cars, one tilting toward the slope. Fire crews are still twenty minutes out.",
+    "slotCount": 3,
+    "tags": [
+      "disaster",
+      "far",
+      "heavy",
+      "medium",
+      "mid",
+      "moderate",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 6,
+      "vigor": 7,
+      "charm": 4,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "DIS-A04",
+    "clueText": "A steel girder knocked loose at a construction site is pinning the foreman under a partial wall, and another worker is trapped past him. We need one strong responder to hold the girder up until crews can cut them free.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "disaster",
+      "early",
+      "fast",
+      "medium",
+      "mid",
+      "single_primary"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 2,
+      "vigor": 8,
+      "charm": 2,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "DIS-A05",
+    "clueText": "A container ship in the outer harbor is burning with twenty crew still aboard and bad weather moving in; the stack of containers on deck includes marked chemical cargo and the bridge hasn't responded.",
+    "slotCount": 3,
+    "tags": [
+      "clear",
+      "disaster",
+      "far",
+      "hard",
+      "heavy",
+      "mid",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 7,
+      "charm": 3,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "DIS-A06",
+    "clueText": "The Reeves Dam is seeping badly and the spillway gates won't respond; the valley below has roughly three hundred residents still on their porches arguing with evacuation teams, and looters have started grabbing from shops downtown.",
+    "slotCount": 3,
+    "tags": [
+      "balanced",
+      "disaster",
+      "far",
+      "hard",
+      "heavy",
+      "late",
+      "moderate"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 5,
+      "intellect": 6,
+      "vigor": 6,
+      "charm": 6,
+      "mobility": 5
+    }
+  },
+  {
+    "id": "DIS-A07",
+    "clueText": "Two monorail cars slammed into each other above 42nd and are dangling from the track at a forty-degree angle. Seventy passengers are still inside, a gas line running along the track is leaking, and the emergency brake override is buried in the lead car's shattered console.",
+    "slotCount": 3,
+    "tags": [
+      "disaster",
+      "far",
+      "hard",
+      "heavy",
+      "late",
+      "moderate",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 6,
+      "charm": 3,
+      "mobility": 7
+    }
+  },
+  {
+    "id": "DIS-A08",
+    "clueText": "A chemical tanker jackknifed on the Route 9 off-ramp next to Whitmore Middle School and is venting a yellow plume downwind. The driver's slumped at the wheel, and the shutoff valve is under the ruptured fuel panel.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "disaster",
+      "dual_primary",
+      "medium",
+      "mid",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 6,
+      "charm": 2,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "PUR-A01",
+    "clueText": "A parkour thief is tearing across rooftops three blocks from HQ with a stolen server drive. We need one responder fast enough to close the gap and bring them down clean.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "pursuit"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 5,
+      "intellect": 2,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 7
+    }
+  },
+  {
+    "id": "PUR-A02",
+    "clueText": "A speed-augmented courier is sprinting north on Sixth with a sealed evidence packet, leaving lanes of cyclists down behind him. We need one fast responder to overtake him before the river crossing.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "pursuit",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 2,
+      "intellect": 1,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 8
+    }
+  },
+  {
+    "id": "PUR-A03",
+    "clueText": "A driver from this morning's cargo heist is running surface streets, doubling back through alleys and switching cars. We need responders who can read the route and cut him off before he reaches the freeway.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "pursuit",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 3,
+      "intellect": 6,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 7
+    }
+  },
+  {
+    "id": "PUR-A04",
+    "clueText": "An escaped lab cheetah is loose on the harbor promenade, clearing joggers off the path and sprinting toward the children's fair. We need one fast responder to corner it before it reaches the crowd.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "pursuit",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 2,
+      "intellect": 1,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 8
+    }
+  },
+  {
+    "id": "PUR-A05",
+    "clueText": "A child abduction is active across the Meatpacking — the van has switched plates already and is headed for the tunnels. We need responders who can cut the route, board the vehicle, and get the kid out safe.",
+    "slotCount": 2,
+    "tags": [
+      "medium",
+      "mid",
+      "moderate",
+      "pursuit",
+      "standard",
+      "triple_pressure"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 6,
+      "intellect": 5,
+      "vigor": 2,
+      "charm": 2,
+      "mobility": 7
+    }
+  },
+  {
+    "id": "PUR-A06",
+    "clueText": "A cartel speedboat is tearing south on the Hudson with a kidnapped executive in the bow cabin, cutting for open water. We need two who can close the gap and board the deck without dumping her into the river.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "fast",
+      "medium",
+      "mid",
+      "pursuit"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "fast",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 5,
+      "intellect": 2,
+      "vigor": 3,
+      "charm": 1,
+      "mobility": 8
+    }
+  },
+  {
+    "id": "PUR-A07",
+    "clueText": "Three people just bombed the courthouse loading dock and split across the rooftop network — one toward the metro vents, one toward the bridge cables, one circling back toward a parked van two blocks out. We can't catch all three without guessing wrong.",
+    "slotCount": 3,
+    "tags": [
+      "hard",
+      "late",
+      "mid",
+      "pursuit",
+      "standard",
+      "tricky_but_fair",
+      "triple_pressure"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 4,
+      "intellect": 7,
+      "vigor": 3,
+      "charm": 1,
+      "mobility": 8
+    }
+  },
+  {
+    "id": "PUR-A08",
+    "clueText": "A thief just jumped from the Riverside Museum roof on a motorized paraglider with a marked artifact and is banking low over the park. We need one fast responder to bring them down before they clear the treeline.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "pursuit",
+      "single_primary"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 2,
+      "intellect": 1,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 8
+    }
+  },
+  {
+    "id": "RES-A01",
+    "clueText": "A commuter ferry has run aground in a squall outside the harbor. Passengers are huddled on the listing deck, refusing to board the coast guard rafts and screaming that the crew is lying about the hull.",
+    "slotCount": 2,
+    "tags": [
+      "far",
+      "hard",
+      "heavy",
+      "late",
+      "rescue",
+      "tricky_but_fair",
+      "twist_profile"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 2,
+      "intellect": 4,
+      "vigor": 6,
+      "charm": 8,
+      "mobility": 5
+    }
+  },
+  {
+    "id": "RES-A02",
+    "clueText": "A construction scaffold has buckled on the east side; two workers are dangling from harnesses above traffic and the rigging is groaning. Get them off the wires before the rest comes down.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "early",
+      "easy",
+      "mid",
+      "rescue",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 1,
+      "intellect": 3,
+      "vigor": 7,
+      "charm": 2,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "RES-A03",
+    "clueText": "A child has climbed onto the rim of an open subway vent two blocks from HQ and frozen. The drop is real, the kid is sobbing, and transit can't shut traffic on the line below.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "early",
+      "easy",
+      "near",
+      "rescue",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 1,
+      "intellect": 2,
+      "vigor": 6,
+      "charm": 6,
+      "mobility": 4
+    }
+  },
+  {
+    "id": "RES-A04",
+    "clueText": "Floodwater in a ground-floor senior apartment has risen past ankle-deep; two residents are refusing to leave their living room and shaking. The building super says the current is about to tip their furniture.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "near",
+      "rescue",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 2,
+      "vigor": 6,
+      "charm": 6,
+      "mobility": 4
+    }
+  },
+  {
+    "id": "RES-A05",
+    "clueText": "A spelunker party got pinned behind a partial cave-in in the east ridge reserve. Two are injured, one is unconscious, and the map they left behind doesn't match the cavern they're actually in.",
+    "slotCount": 2,
+    "tags": [
+      "far",
+      "hard",
+      "heavy",
+      "mid",
+      "moderate",
+      "rescue",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 1,
+      "intellect": 6,
+      "vigor": 7,
+      "charm": 3,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "RES-A06",
+    "clueText": "Home invaders have barricaded themselves in a riverfront nursing facility with roughly twenty residents, a kitchen fire spreading from the cafeteria, and a resident who needs oxygen now. Every hall into the wing is controlled.",
+    "slotCount": 3,
+    "tags": [
+      "balanced",
+      "hard",
+      "heavy",
+      "late",
+      "mid",
+      "rescue",
+      "tricky_but_fair"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 5,
+      "intellect": 5,
+      "vigor": 6,
+      "charm": 6,
+      "mobility": 5
+    }
+  },
+  {
+    "id": "RES-A07",
+    "clueText": "Water's rising fast in the Number Four shaft at the old Blackridge mine — four miners are stuck past the second junction, methane pockets are venting on the approach, and the lift motor is cooked.",
+    "slotCount": 3,
+    "tags": [
+      "far",
+      "hard",
+      "heavy",
+      "mid",
+      "moderate",
+      "rescue",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 1,
+      "intellect": 6,
+      "vigor": 7,
+      "charm": 3,
+      "mobility": 7
+    }
+  },
+  {
+    "id": "RES-A08",
+    "clueText": "An armed grievance shooter has locked down the St. Aurelius ICU wing — twelve critical patients can't be moved, the gunman is sobbing and pacing, a pediatric case is crashing on a ventilator that needs a power reset, and the exit routes run past his sight lines.",
+    "slotCount": 3,
+    "tags": [
+      "balanced",
+      "hard",
+      "heavy",
+      "late",
+      "mid",
+      "rescue",
+      "tricky_but_fair"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 5,
+      "intellect": 6,
+      "vigor": 5,
+      "charm": 6,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "SOC-A01",
+    "clueText": "A distraught engineer on the ninth-floor ledge of her office tower is threatening to jump, shouting at responders and refusing to let anyone approach. She keeps repeating a coworker's name.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "social_negotiation",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 6,
+      "vigor": 3,
+      "charm": 8,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "SOC-A02",
+    "clueText": "A first-time shoplifter has locked herself in the back office of a corner pharmacy and is sobbing that her kid is in the car. She's asked twice to talk to someone before she does anything stupid.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "early",
+      "easy",
+      "fast",
+      "near",
+      "single_primary",
+      "social_negotiation"
+    ],
+    "distanceBand": "near",
+    "durationBand": "fast",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 1,
+      "intellect": 2,
+      "vigor": 2,
+      "charm": 8,
+      "mobility": 1
+    }
+  },
+  {
+    "id": "SOC-A03",
+    "clueText": "A factory layoff protest at the plant gate has turned heated; a few workers are pushing the line and management has called in private security. We need responders who can hold the line without making it worse.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "social_negotiation",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 4,
+      "vigor": 6,
+      "charm": 7,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "SOC-A04",
+    "clueText": "A veteran teacher has taken her class of nine-year-olds into the supply closet and locked the door, refusing to open it for administrators. Parents are gathering in the hall and she's asked only for a familiar voice.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "medium",
+      "mid",
+      "moderate",
+      "near",
+      "social_negotiation",
+      "standard"
+    ],
+    "distanceBand": "near",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 6,
+      "vigor": 2,
+      "charm": 7,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "SOC-A05",
+    "clueText": "A disheveled man is standing in the middle of the Grand Ave intersection shouting at drivers, slurring badly and listing hard to one side. Cars are honking, and he keeps grabbing at his right arm.",
+    "slotCount": 1,
+    "tags": [
+      "late",
+      "medium",
+      "mid",
+      "social_negotiation",
+      "standard",
+      "tricky_but_fair",
+      "twist_profile"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 4,
+      "charm": 4,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "SOC-A06",
+    "clueText": "A man whose wife died waiting in an ER hallway last month has brought a service pistol into the public gallery of the city council and is reading her name off a list. He hasn't raised the gun yet, but he's asked three times if the commissioner is coming.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "late",
+      "medium",
+      "mid",
+      "moderate",
+      "social_negotiation",
+      "standard"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 6,
+      "vigor": 2,
+      "charm": 7,
+      "mobility": 2
+    }
+  },
+  {
+    "id": "SOC-A07",
+    "clueText": "The headliner at the Vista Park concert just cancelled ten minutes before the set. Twenty thousand fans are pushing the barriers, private security is panicking, a small fire has started in the beer tent, and somebody is yelling that the merch booth is giving out cash refunds.",
+    "slotCount": 3,
+    "tags": [
+      "balanced",
+      "hard",
+      "heavy",
+      "late",
+      "moderate",
+      "near",
+      "social_negotiation"
+    ],
+    "distanceBand": "near",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 5,
+      "intellect": 5,
+      "vigor": 6,
+      "charm": 6,
+      "mobility": 5
+    }
+  },
+  {
+    "id": "SOC-A08",
+    "clueText": "A caller says a man is standing on the Harrow Bridge railing threatening to jump. He's facing the water, not reacting to passing cars, and his phone is balanced facedown on the rail beside him. Intake flagged it — the jumper call came from the same number.",
+    "slotCount": 1,
+    "tags": [
+      "far",
+      "hard",
+      "late",
+      "social_negotiation",
+      "standard",
+      "tricky_but_fair",
+      "twist_profile"
+    ],
+    "distanceBand": "far",
+    "durationBand": "standard",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 3,
+      "intellect": 8,
+      "vigor": 3,
+      "charm": 3,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A01",
+    "clueText": "A rooftop comms array at the port district is overheating and emitting pulses that scramble vehicle electronics within a growing radius. Cars are stalling on the waterfront ramp as the field expands.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "far",
+      "medium",
+      "mid",
+      "moderate",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "far",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 8,
+      "vigor": 4,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A02",
+    "clueText": "A research lab's containment console is locked into a feedback loop that's slowly raising the chamber pressure. The lead scientist evacuated and left the override key, but no one on-site can read the schematic.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "early",
+      "easy",
+      "mid",
+      "single_primary",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "early",
+    "difficultyTier": "easy",
+    "requirements": {
+      "combat": 1,
+      "intellect": 8,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 3
+    }
+  },
+  {
+    "id": "TEC-A03",
+    "clueText": "A drone swarm out at the wind farm is colliding with the turbines and re-routing in patterns operators don't recognize. We need responders who can map the swarm logic and reposition the worst-hit blades.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "far",
+      "medium",
+      "mid",
+      "moderate",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "far",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 4,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A04",
+    "clueText": "One of the city's medical-delivery drones has been hacked and is dodging through midtown traffic carrying a test payload somebody doesn't want us to read. We need a responder fast enough to catch it and smart enough to pull the payload clean.",
+    "slotCount": 1,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "medium",
+      "mid",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 7,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A05",
+    "clueText": "A research array at the old observatory ran a test that got away from them — proximity is 'like standing in a wind tunnel,' the field keeps spiking in different arcs, and no team has stayed long enough to reach the master kill.",
+    "slotCount": 2,
+    "tags": [
+      "far",
+      "hard",
+      "heavy",
+      "late",
+      "technical_anomaly",
+      "tricky_but_fair",
+      "triple_pressure"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 1,
+      "intellect": 7,
+      "vigor": 7,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A06",
+    "clueText": "The north-side traffic AI has gone into a lockup loop — lights stuck green on three arterials, tempers turning violent at the jammed intersections, a pileup blocking an ambulance, and the grid admin's override console is itself unresponsive.",
+    "slotCount": 3,
+    "tags": [
+      "balanced",
+      "far",
+      "hard",
+      "heavy",
+      "late",
+      "technical_anomaly",
+      "tricky_but_fair"
+    ],
+    "distanceBand": "far",
+    "durationBand": "heavy",
+    "preferredShiftPhase": "late",
+    "difficultyTier": "hard",
+    "requirements": {
+      "combat": 5,
+      "intellect": 6,
+      "vigor": 5,
+      "charm": 5,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A07",
+    "clueText": "Two hundred autonomous rideshare cars have gone into lockstep and are converging on an empty lot in the warehouse district at exactly the speed limit. Dispatch command can't override them, and the fleet's control code is routing through a server farm two counties out.",
+    "slotCount": 2,
+    "tags": [
+      "dual_primary",
+      "far",
+      "medium",
+      "mid",
+      "moderate",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "far",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 1,
+      "intellect": 8,
+      "vigor": 2,
+      "charm": 1,
+      "mobility": 6
+    }
+  },
+  {
+    "id": "TEC-A08",
+    "clueText": "A group calling itself the Final Hour has hijacked the city's emergency loudspeaker network and is broadcasting a countdown in three languages across four boroughs. Telecom can't cut the signal from their side — the broadcast uplink is physically inside the unstaffed Ridgepark repeater tower.",
+    "slotCount": 2,
+    "tags": [
+      "clear",
+      "dual_primary",
+      "medium",
+      "mid",
+      "standard",
+      "technical_anomaly"
+    ],
+    "distanceBand": "mid",
+    "durationBand": "standard",
+    "preferredShiftPhase": "mid",
+    "difficultyTier": "medium",
+    "requirements": {
+      "combat": 2,
+      "intellect": 7,
+      "vigor": 2,
+      "charm": 3,
+      "mobility": 6
+    }
+  }
+]

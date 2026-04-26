@@ -1,0 +1,107 @@
+[
+  {
+    "id": "HERO-001",
+    "codename": "Daystar",
+    "skills": {
+      "combat": 1,
+      "intellect": 3,
+      "vigor": 2,
+      "charm": 5,
+      "mobility": 2
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "social_negotiation"
+      ]
+    }
+  },
+  {
+    "id": "HERO-002",
+    "codename": "Breakline",
+    "skills": {
+      "combat": 5,
+      "intellect": 1,
+      "vigor": 5,
+      "charm": 1,
+      "mobility": 2
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "combat",
+        "disaster"
+      ]
+    }
+  },
+  {
+    "id": "HERO-003",
+    "codename": "Slipstream",
+    "skills": {
+      "combat": 2,
+      "intellect": 4,
+      "vigor": 1,
+      "charm": 2,
+      "mobility": 5
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "pursuit"
+      ]
+    }
+  },
+  {
+    "id": "HERO-004",
+    "codename": "Circuit",
+    "skills": {
+      "combat": 1,
+      "intellect": 5,
+      "vigor": 2,
+      "charm": 3,
+      "mobility": 1
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "technical_anomaly"
+      ]
+    }
+  },
+  {
+    "id": "HERO-005",
+    "codename": "Harbor",
+    "skills": {
+      "combat": 2,
+      "intellect": 2,
+      "vigor": 5,
+      "charm": 4,
+      "mobility": 1
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "rescue"
+      ]
+    }
+  },
+  {
+    "id": "HERO-006",
+    "codename": "Relay",
+    "skills": {
+      "combat": 3,
+      "intellect": 3,
+      "vigor": 2,
+      "charm": 2,
+      "mobility": 3
+    },
+    "passive": {
+      "type": "tag_bonus",
+      "tags": [
+        "balanced",
+        "dual_primary",
+        "triple_pressure"
+      ]
+    }
+  }
+]
