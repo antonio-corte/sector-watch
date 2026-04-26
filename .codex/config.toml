@@ -1,0 +1,29 @@
+# Dispatch MVP local Codex guardrails.
+# AGENTS.md remains the authoritative working-rules document.
+
+[project]
+name = "dispatch-mvp"
+instructions = "AGENTS.md"
+spec_root = "docs/spec"
+backlog = "docs/spec/09-mvp-backlog-v1.md"
+asset_backlog_addendum = "docs/spec/09A-mvp-backlog-asset-addendum-v1.md"
+
+[workflow]
+spec_first = true
+state_backlog_item = true
+plan_before_implementation = true
+one_backlog_item_per_change = true
+run_relevant_checks = true
+summarize_changed_files = true
+map_acceptance_criteria = true
+list_product_owner_validation = true
+
+[guardrails]
+allow_invented_mechanics = false
+allow_locked_decision_changes = false
+allow_out_of_scope_systems = false
+allow_source_yaml_balance_changes_without_request = false
+allow_validation_bypass = false
+allow_hardcoded_asset_paths_outside_manifest = false
+allow_unrelated_refactors = false
+allow_large_architecture_rewrites_without_approval = false
