@@ -4,6 +4,8 @@ import type { RuntimeScenario } from "../types/content";
 export const MAX_ACTIVE_EVENTS = 3;
 export const EVENT_SPAWN_INTERVAL_SECONDS = 8;
 export const EVENT_EXPIRATION_SECONDS = 30;
+// Temporary MVP testing override. Restore full-shift scenario availability before final tuning.
+export const TEST_MAX_SCENARIOS_PER_SHIFT = 6;
 
 export type ActiveEvent = {
   id: string;
@@ -32,7 +34,7 @@ export function createEventSpawnState(scenarios: RuntimeScenario[], initialEvent
     spawnTimerRemaining: EVENT_SPAWN_INTERVAL_SECONDS
   };
 
-  const targetCount = Math.min(initialEventCount, MAX_ACTIVE_EVENTS, scenarios.length);
+  const targetCount = Math.min(initialEventCount, MAX_ACTIVE_EVENTS, getScenarioSpawnLimit(scenarios));
 
   while (state.activeEvents.length < targetCount) {
     state = spawnNextEvent(state, scenarios);
@@ -46,7 +48,8 @@ export function updateEventSpawnState(
   scenarios: RuntimeScenario[],
   deltaSeconds: number,
   gameMode: GameMode,
-  shiftTimerRemaining: number
+  shiftTimerRemaining: number,
+  reservedVisualSlots: readonly number[] = []
 ): EventSpawnState {
   if (gameMode !== "Active" || shiftTimerRemaining <= 0) {
     return state;
@@ -66,13 +69,20 @@ export function updateEventSpawnState(
   while (
     nextState.spawnTimerRemaining <= 0 &&
     nextState.activeEvents.length < MAX_ACTIVE_EVENTS &&
-    nextState.nextScenarioIndex < scenarios.length
+    nextState.nextScenarioIndex < getScenarioSpawnLimit(scenarios)
   ) {
-    nextState = spawnNextEvent(nextState, scenarios);
+    nextState = spawnNextEvent(nextState, scenarios, reservedVisualSlots);
     nextState.spawnTimerRemaining += EVENT_SPAWN_INTERVAL_SECONDS;
   }
 
   return nextState;
+}
+
+export function dispatchActiveEvent(state: EventSpawnState, eventId: string): EventSpawnState {
+  return {
+    ...state,
+    activeEvents: state.activeEvents.filter((event) => event.id !== eventId)
+  };
 }
 
 function expireActiveEvents(state: EventSpawnState, deltaSeconds: number): EventSpawnState {
@@ -92,10 +102,20 @@ function expireActiveEvents(state: EventSpawnState, deltaSeconds: number): Event
   };
 }
 
-function spawnNextEvent(state: EventSpawnState, scenarios: RuntimeScenario[]): EventSpawnState {
+function spawnNextEvent(
+  state: EventSpawnState,
+  scenarios: RuntimeScenario[],
+  reservedVisualSlots: readonly number[] = []
+): EventSpawnState {
   const scenario = scenarios[state.nextScenarioIndex];
 
-  if (!scenario || state.activeEvents.length >= MAX_ACTIVE_EVENTS) {
+  if (!scenario || state.activeEvents.length >= MAX_ACTIVE_EVENTS || state.nextScenarioIndex >= getScenarioSpawnLimit(scenarios)) {
+    return state;
+  }
+
+  const visualSlot = getNextVisualSlot(state.activeEvents, reservedVisualSlots);
+
+  if (visualSlot === undefined) {
     return state;
   }
 
@@ -108,7 +128,7 @@ function spawnNextEvent(state: EventSpawnState, scenarios: RuntimeScenario[]): E
     durationBand: scenario.durationBand,
     tags: scenario.tags,
     expirationTimerRemaining: EVENT_EXPIRATION_SECONDS,
-    visualSlot: getNextVisualSlot(state.activeEvents)
+    visualSlot
   };
 
   return {
@@ -119,8 +139,12 @@ function spawnNextEvent(state: EventSpawnState, scenarios: RuntimeScenario[]): E
   };
 }
 
-function getNextVisualSlot(activeEvents: ActiveEvent[]): number {
-  const usedSlots = new Set(activeEvents.map((event) => event.visualSlot));
+function getScenarioSpawnLimit(scenarios: readonly RuntimeScenario[]): number {
+  return Math.min(TEST_MAX_SCENARIOS_PER_SHIFT, scenarios.length);
+}
+
+function getNextVisualSlot(activeEvents: ActiveEvent[], reservedVisualSlots: readonly number[] = []): number | undefined {
+  const usedSlots = new Set([...activeEvents.map((event) => event.visualSlot), ...reservedVisualSlots]);
 
   for (let slot = 0; slot < MAX_ACTIVE_EVENTS; slot += 1) {
     if (!usedSlots.has(slot)) {
@@ -128,5 +152,5 @@ function getNextVisualSlot(activeEvents: ActiveEvent[]): number {
     }
   }
 
-  return 0;
+  return undefined;
 }

@@ -102,6 +102,14 @@ Target: 8–12 minutes
 6. Results + progression
 7. Replay
 
+### Shift Grade
+End-of-shift grade is based only on successes, failures, and misses.
+
+- S requires a perfect shift.
+- A means no failures, but at least one event was missed.
+- B/C/D are based on success percentage once failures exist.
+- Injuries, XP, and bond progress are shown as metrics but do not affect grade.
+
 ---
 
 ## 7. Core Gameplay Loop
@@ -199,11 +207,15 @@ Range: 1–10
 
 ### XP
 - gained from successful missions
+- not gained from failures or missed events
+- mission XP pools are derived from event slot count
 - persists across runs
 
 ### Leveling
 - occurs **after shift ends**
 - player selects 1 skill to increase (+1 permanently)
+- MVP level cap is Level 12
+- skills cannot increase above 10
 
 ### Reset Rules
 - heroes fully recover after each shift

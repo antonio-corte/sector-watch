@@ -160,11 +160,34 @@ Each hero MUST be in exactly one state:
 
 ### XP
 - Earned only from successful missions
+- Failed missions grant 0 XP
+- Missed events grant 0 XP
+- No XP is granted from reading clues, spawning events, or inspecting events
 - Persists across runs
+
+### XP Award Formula
+Each successful event pays one XP pool based on its slot count `S`.
+
+- `xp_pool_base = 500`
+- `base_xp_pool(S) = 500 * (S + 0.25)`
+- 1-slot event pool = 625 XP
+- 2-slot event pool = 1125 XP
+- 3-slot event pool = 1625 XP
+
+The XP pool is split among participating heroes:
+
+- `xp_per_hero = ceil(base_xp_pool(S) / participating_heroes_count)`
+- Participating heroes are the locked dispatched hero IDs for that mission
+- Heroes who were not dispatched do not receive XP
+- Heroes at Level 12 do not accumulate more XP
 
 ### Leveling
 - Occurs ONLY at end of shift
 - Player selects 1 skill to increase by +1
+- Heroes start at Level 1
+- MVP level cap is Level 12
+- A hero receives one level-up choice for each level gained after Level 1
+- Skills cannot be increased above 10
 
 ### Reset Conditions
 - End of shift → heroes fully recover
@@ -240,6 +263,33 @@ Each hero MUST be in exactly one state:
   - after each shift
 
 No mid-shift save required for MVP
+
+---
+
+## 15A. Shift Scoring
+
+Shift grade uses only:
+- successes
+- failures
+- misses
+
+Injuries, XP, bond progress, and other metrics do NOT affect grade in MVP.
+
+Let:
+
+```text
+total_missions = successes + failures + misses
+success_rate   = successes / total_missions
+```
+
+If `total_missions = 0`, grade is D.
+
+Grade rules:
+- S: `successes = total_missions`
+- A: non-perfect shift with `failures = 0`
+- B: failures exist and `success_rate >= 70%`
+- C: failures exist and `success_rate >= 50%`
+- D: failures exist and `success_rate < 50%`
 
 ---
 

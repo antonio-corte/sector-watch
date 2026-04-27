@@ -844,17 +844,25 @@ Award XP for successful missions.
 
 ### Scope
 - XP gained only on success
+- XP pool derived from event slot count
+- XP split across locked mission participants using integer rounding up
 - store pending shift XP
 - apply to profile at shift end or track during shift
 
 ### Acceptance Criteria
 - Success grants XP to participating heroes.
 - Failure grants no XP.
+- Missed events grant no XP.
+- 1-slot events award a 625 XP pool.
+- 2-slot events award a 1125 XP pool.
+- 3-slot events award a 1625 XP pool.
+- XP is split with `ceil(pool / participating hero count)`.
+- Level 12 heroes do not accumulate more XP.
 - XP persists after shift save.
 - XP is visible on hero cards.
 
 ### Codex Prompt
-Implement XP award logic. XP is awarded only on successful missions to participating heroes. Store XP in the player profile and update hero card XP bars. If exact XP values are not locked, use a clearly named tuning constant and document it in Open Decisions Register.
+Implement XP award logic. XP is awarded only on successful missions to participating heroes. Derive the XP pool from event slot count using Locked Decisions V1, split it across locked mission participants with integer rounding up, store XP in the player profile or pending shift progression, and update hero card XP bars. Do not award XP for failures, misses, or Level 12 heroes.
 
 ---
 
@@ -889,16 +897,20 @@ Apply post-shift skill upgrades.
 - show hero and skills
 - choose one skill
 - +1 permanently
+- enforce Level 12 cap
+- enforce skill cap 10
 
 ### Acceptance Criteria
 - Level-up choices appear only after shift ends.
 - Player chooses one skill per level gained.
 - Skill increases by +1.
+- Skills at 10 cannot be selected.
+- Level 12 heroes receive no further level-up choices.
 - Upgrade persists.
 - Skill cap is respected.
 
 ### Codex Prompt
-Implement post-shift Level-Up Flow according to UI/UX Spec V1 and Locked Decisions V1. If a hero qualifies for a level-up, show the hero, current skills, and allow one skill choice. Apply +1 permanently and save after completion.
+Implement post-shift Level-Up Flow according to UI/UX Spec V1 and Locked Decisions V1. If a hero qualifies for a level-up using the locked XP curve, show the hero, current skills, and allow one skill choice. Apply +1 permanently, prevent skills from exceeding 10, stop progression at Level 12, and save after completion.
 
 ---
 
@@ -957,19 +969,20 @@ Implement shift metrics tracking. Track successful events, failed events, missed
 Assign S/A/B/C/D grade.
 
 ### Scope
-- simple tunable grade formula
-- based on successes, failures, misses, injuries
+- locked MVP grade formula
+- based only on successes, failures, and misses
+- percentage of total missions per shift
 
 ### Acceptance Criteria
 - Grade appears at end of shift.
-- Success is strongest positive contributor.
-- Failure is strongest negative contributor.
-- Misses are negative but less punishing than failures.
-- Injuries are secondary penalty.
+- S is awarded only for a perfect shift.
+- A is awarded for a non-perfect shift with no failures.
+- B/C/D are based on success percentage once failures exist.
+- Injuries, XP, and bond progress do not affect grade.
 - Formula is documented.
 
 ### Codex Prompt
-Implement a simple shift grade formula consistent with Locked Decisions V1. Success should be the strongest positive contributor, failure the strongest negative contributor, misses negative but less severe than failures, and injuries secondary penalty. Document the formula in code comments and update Open Decisions Register if tuning remains provisional.
+Implement the locked MVP shift grade formula from Locked Decisions V1. Grade uses only successes, failures, and misses. S requires 100% success. A requires no failures but at least one miss. When failures exist, B is at least 70% success, C is at least 50% success, and D is below 50% success. Document the formula in code comments.
 
 ---
 

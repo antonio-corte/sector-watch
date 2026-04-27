@@ -59,7 +59,8 @@ Each hero card shows:
 - portrait
 - codename
 - state
-- XP bar
+- XP bar toward next level
+- capped XP state at Level 12
 
 ## 8. Hero States
 - Ready
@@ -136,7 +137,7 @@ Shows:
 - graphs
 - final %
 - bonuses
-- XP
+- XP gained
 - injuries
 
 ## 18. Graph Visualization
@@ -161,6 +162,8 @@ Shows:
 - post shift
 - choose 1 skill
 - +1
+- skills at 10 are disabled
+- no level-up choices are shown for Level 12 heroes
 
 ## 23. Main Menu
 - Start Shift

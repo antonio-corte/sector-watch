@@ -1,5 +1,7 @@
 import Phaser from "phaser";
 
+import { getBrowserProfileStorage, resetPlayerProfile } from "../systems/playerProfile";
+
 const textStyle: Phaser.Types.GameObjects.Text.TextStyle = {
   color: "#f2f4f8",
   fontFamily: "Arial, sans-serif"
@@ -36,7 +38,7 @@ export class MainMenuScene extends Phaser.Scene {
     });
 
     this.createMenuButton(width / 2, height * 0.67, "New Game", () => {
-      this.registry.set("profileResetRequested", true);
+      resetPlayerProfile(getBrowserProfileStorage());
       this.scene.restart();
     });
   }

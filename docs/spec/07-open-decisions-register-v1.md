@@ -7,9 +7,12 @@ Tracks unresolved design decisions.
 
 ## Gameplay
 
-- Exact XP values per mission
-- Exact shift scoring formula
 - Event spawn weighting details
+
+### Resolved
+
+- Exact XP values per mission → locked in `docs/spec/01-locked-decisions-v1.md` and `docs/spec/02-gameplay-rules-spec-v1.md`
+- Exact shift scoring formula → locked in `docs/spec/01-locked-decisions-v1.md` and `docs/spec/02-gameplay-rules-spec-v1.md`
 
 ---
 

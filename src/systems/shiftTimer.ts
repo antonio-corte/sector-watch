@@ -1,6 +1,8 @@
 export type GameMode = "Active" | "Inspection";
 
-export const DEFAULT_SHIFT_DURATION_SECONDS = 10 * 60;
+// Temporary MVP testing override. Restore the product target of 8-12 minutes before final tuning.
+export const TEST_SHIFT_DURATION_SECONDS = 3 * 60;
+export const DEFAULT_SHIFT_DURATION_SECONDS = TEST_SHIFT_DURATION_SECONDS;
 
 export function updateShiftTimerRemaining(
   remainingSeconds: number,

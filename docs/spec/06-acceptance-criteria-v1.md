@@ -25,8 +25,11 @@ Player must be able to:
 - success formula works deterministically
 - hero states transition correctly
 - timers behave correctly
+- XP awards follow the locked slot-count formula
 - bonds increase correctly
 - injuries apply correctly
+- level-up choices cannot raise a skill above 10
+- Level 12 heroes stop accumulating XP
 
 ---
 

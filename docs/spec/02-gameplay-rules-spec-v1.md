@@ -306,10 +306,46 @@ After resolution:
 
 ### 15.1 XP Gain
 
-XP awarded ONLY on success
+XP is awarded ONLY when a mission resolves as a success.
 
-Amount:
-- fixed per mission OR based on difficulty (implementation choice)
+No XP is awarded for:
+- failed missions
+- missed events
+- reading clues
+- spawning events
+- inspecting events
+
+### 15.2 XP Pool
+
+Each event has a slot count `S` in the range 1-3.
+
+Use:
+
+```text
+xp_pool_base = 500
+base_xp_pool(S) = 500 * (S + 0.25)
+```
+
+Pools:
+
+- 1-slot event → 625 XP
+- 2-slot event → 1125 XP
+- 3-slot event → 1625 XP
+
+### 15.3 XP Distribution
+
+The success XP pool is split across the participating heroes:
+
+```text
+xp_per_hero = ceil(base_xp_pool(S) / participating_heroes_count)
+```
+
+Rules:
+
+- Participating heroes are the locked dispatched hero IDs for that mission.
+- Heroes who were not dispatched do not receive XP.
+- Heroes at Level 12 do not accumulate more XP.
+- XP uses integer values only; no decimal XP is stored or displayed.
 
 ---
 
@@ -318,6 +354,30 @@ Amount:
 - occurs only after shift ends
 - player selects 1 skill
 - skill += 1
+- heroes start at Level 1
+- MVP level cap is Level 12
+- skills cannot exceed 10
+- skill choices already at 10 are not selectable
+
+### 16.1 XP Required
+
+XP required to advance from the current level to the next level:
+
+```text
+xp_to_next(current_level) = 1000 + 300 * (current_level - 1)
+```
+
+Total lifetime XP required to reach level `N`:
+
+```text
+total_xp_to_level(N) = (N - 1) * 1000 + 300 * (N - 1) * (N - 2) / 2
+```
+
+MVP cap:
+
+- Level 12 is the maximum level.
+- Total XP required to reach Level 12 is 27,500.
+- Leveling can grant at most 11 permanent skill increases per hero in MVP.
 
 ---
 
@@ -334,6 +394,29 @@ Trigger:
 - apply XP
 - allow level-ups
 - persist progression
+
+### 17.2 Shift Grade
+
+Grade uses only:
+- successes
+- failures
+- misses
+
+```text
+total_missions = successes + failures + misses
+success_rate   = successes / total_missions
+```
+
+If `total_missions = 0`, grade is D.
+
+Grade rules:
+- S: all missions succeeded
+- A: no failures, but the shift was not perfect
+- B: failures exist and success rate is at least 70%
+- C: failures exist and success rate is at least 50%
+- D: failures exist and success rate is below 50%
+
+Injuries, XP, and bond progress are displayed as shift metrics but do not affect the grade.
 
 ---
 
