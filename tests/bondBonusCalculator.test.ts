@@ -91,8 +91,8 @@ describe("bond bonus calculator", () => {
       bondBonus: bondBonus.bonus
     });
 
-    assert.equal(success.baseScore, 0.5);
+    assert.equal(success.baseScore, 0.25);
     assert.equal(success.bondBonus, 0.1);
-    assert.equal(success.finalScore, 0.6);
+    assert.equal(success.finalScore, 0.35);
   });
 });

@@ -78,8 +78,8 @@ describe("passive bonus calculator", () => {
       bondBonus: 0
     });
 
-    assert.equal(success.baseScore, 0.5);
+    assert.equal(success.baseScore, 0.25);
     assert.equal(success.passiveBonus, DEFAULT_PASSIVE_TAG_BONUS);
-    assert.equal(success.finalScore, 0.55);
+    assert.equal(success.finalScore, 0.3);
   });
 });

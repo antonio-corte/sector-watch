@@ -244,9 +244,15 @@ The XP pool is split among participating heroes:
 ## 14. Success Model Constraints
 
 - Success is determined by:
-  - team skill vs requirements
+  - covered required skill area
   - passive bonuses
   - bond bonuses
+- Base skill success uses only the portion of the required skill graph covered by the team's skill graph.
+- Hero skill totals above an individual scenario requirement do not increase base skill success.
+- If the capped team graph fully covers the required graph, base skill success is 100%.
+- If the capped team graph covers 50% of the required graph area, base skill success is 50%.
+- Passive and bond bonuses add to the base skill success chance.
+- Final success chance is clamped between 0% and 100%.
 
 ### Design Rule
 - Outcomes must feel:

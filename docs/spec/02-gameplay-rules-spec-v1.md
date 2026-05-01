@@ -166,20 +166,32 @@ When resolution_timer reaches 0:
 
 ---
 
-### 8.2 Skill Ratio Calculation
+### 8.2 Skill Coverage Calculation
 
 For each skill:
 
-ratio = team_skill / required_skill
+covered_skill = min(team_skill, required_skill)
+
+coverage_ratio = covered_skill / required_skill
 
 Clamp:
-ratio = min(ratio, 1.0)
+coverage_ratio = min(coverage_ratio, 1.0)
+
+Team skill above the required skill does not increase coverage for that skill.
 
 ---
 
 ### 8.3 Base Score
 
-base_score = average of 5 skill ratios
+Construct two 5-axis skill graphs:
+
+- required_graph from event_required_skills
+- covered_graph from covered_skill values
+
+base_score = area(covered_graph) / area(required_graph)
+
+If covered_graph fully covers required_graph, base_score = 1.0.
+If covered_graph covers 50% of required_graph area, base_score = 0.5.
 
 ---
 
@@ -191,7 +203,7 @@ final_score = base_score + passive_bonus + bond_bonus
 
 ### 8.5 Clamp Final Score
 
-final_score = clamp(final_score, 0.05, 0.95)
+final_score = clamp(final_score, 0.0, 1.0)
 
 ---
 

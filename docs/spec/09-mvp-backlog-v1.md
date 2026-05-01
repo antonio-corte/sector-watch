@@ -720,21 +720,22 @@ Implement exact success formula.
 ### Scope
 - team skill totals
 - event requirements
-- skill ratios
+- capped skill coverage ratios
+- required skill graph area coverage
 - passive bonus
 - bond bonus
-- clamp 5% to 95%
+- clamp 0% to 100%
 
 ### Acceptance Criteria
-- Calculates ratio per skill.
-- Ratio capped at 1.0.
-- Base score is average of ratios.
+- Calculates capped coverage ratio per skill.
+- Hero skill above a scenario requirement does not increase that skill's coverage.
+- Base score equals covered required graph area divided by required graph area.
 - Adds passive and bond bonus.
-- Clamps final score between 0.05 and 0.95.
+- Clamps final score between 0.0 and 1.0.
 - Function is unit-tested.
 
 ### Codex Prompt
-Implement the Success Calculator as a pure function according to Gameplay Rules Spec V1. Include unit tests for skill ratios, clamping, passive bonus, bond bonus, and final score. Do not connect to UI yet.
+Implement the Success Calculator as a pure function according to Gameplay Rules Spec V1. Include unit tests for capped coverage ratios, area coverage, clamping, passive bonus, bond bonus, and final score. Do not connect to UI yet.
 
 ---
 

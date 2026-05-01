@@ -47,11 +47,11 @@ describe("mission resolution", () => {
         heroes: [hero("hero1", [])],
         bonds: []
       },
-      () => 0.5
+      () => 0.25
     );
 
-    assert.equal(result.finalChance, 0.5);
-    assert.equal(result.outcomeRoll, 0.5);
+    assert.equal(result.finalChance, 0.25);
+    assert.equal(result.outcomeRoll, 0.25);
     assert.equal(result.outcome, "success");
   });
 
@@ -62,11 +62,11 @@ describe("mission resolution", () => {
         heroes: [hero("hero1", [])],
         bonds: []
       },
-      () => 0.51
+      () => 0.26
     );
 
-    assert.equal(result.finalChance, 0.5);
-    assert.equal(result.outcomeRoll, 0.51);
+    assert.equal(result.finalChance, 0.25);
+    assert.equal(result.outcomeRoll, 0.26);
     assert.equal(result.outcome, "failure");
   });
 
@@ -84,7 +84,7 @@ describe("mission resolution", () => {
     assert.equal(result.passiveContribution.bonus, 0.05);
     assert.deepEqual(result.passiveContribution.triggeredHeroIds, ["hero1"]);
     assert.equal(result.bondContribution.bonus, 0.1);
-    assert.equal(result.finalChance, 0.95);
+    assert.equal(result.finalChance, 1);
     assert.equal(result.outcome, "success");
   });
 
@@ -100,7 +100,7 @@ describe("mission resolution", () => {
 
     assert.deepEqual(result.passiveContribution.triggeredHeroIds, ["hero1", "hero2"]);
     assert.equal(result.passiveContribution.bonus, 0.05);
-    assert.equal(result.finalChance, 0.55);
+    assert.equal(result.finalChance, 0.3);
   });
 
   it("includes required and team skill graph data", () => {

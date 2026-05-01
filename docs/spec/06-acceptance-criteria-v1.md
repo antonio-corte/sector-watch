@@ -22,7 +22,7 @@ Player must be able to:
 
 ## System Criteria
 
-- success formula works deterministically
+- success formula deterministically uses covered required skill area, ignores excess skill above requirements, and applies passive/bond bonuses
 - hero states transition correctly
 - timers behave correctly
 - XP awards follow the locked slot-count formula

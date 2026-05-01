@@ -9,12 +9,17 @@
     "typecheck": "tsc --noEmit",
     "test:rules": "node --test tests/*.test.ts",
     "build:content": "node scripts/transform-content.ts",
-    "validate-content": "node scripts/validate-content.ts"
+    "validate-content": "node scripts/validate-content.ts",
+    "sync:art": "node scripts/sync-portraits.ts",
+    "sync:visuals": "node scripts/sync-key-visuals.ts"
   },
   "dependencies": {
-    "phaser": "^3.90.0"
+    "chromium": "^3.0.3",
+    "phaser": "^3.90.0",
+    "playwright": "^1.59.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@types/node": "^22.15.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.0"

@@ -8,6 +8,10 @@ import {
 } from "../src/systems/successCalculator.ts";
 import type { SkillSet } from "../src/types/content.ts";
 
+const assertAlmostEqual = (actual: number, expected: number): void => {
+  assert.ok(Math.abs(actual - expected) < 0.0000001, `expected ${actual} to be close to ${expected}`);
+};
+
 const skillSet = (
   combat: number,
   intellect: number,
@@ -33,7 +37,7 @@ describe("success calculator", () => {
     );
   });
 
-  it("calculates one capped ratio per skill", () => {
+  it("calculates one capped coverage ratio per skill", () => {
     const result = calculateSuccess({
       teamSkillTotals: skillSet(5, 12, 3, 2, 8),
       requiredSkills: skillSet(10, 6, 6, 8, 8),
@@ -50,7 +54,7 @@ describe("success calculator", () => {
     });
   });
 
-  it("uses the average skill ratio as base score", () => {
+  it("uses covered required graph area as base score", () => {
     const result = calculateSuccess({
       teamSkillTotals: skillSet(5, 12, 3, 2, 8),
       requiredSkills: skillSet(10, 6, 6, 8, 8),
@@ -58,7 +62,19 @@ describe("success calculator", () => {
       bondBonus: 0
     });
 
-    assert.equal(result.baseScore, 0.65);
+    assertAlmostEqual(result.baseScore, 110 / 288);
+  });
+
+  it("ignores excess team skill above an individual requirement", () => {
+    const result = calculateSuccess({
+      teamSkillTotals: skillSet(5, 5, 10, 5, 5),
+      requiredSkills: skillSet(10, 10, 1, 10, 10),
+      passiveBonus: 0,
+      bondBonus: 0
+    });
+
+    assert.equal(result.skillRatios.vigor, 1);
+    assertAlmostEqual(result.baseScore, 85 / 320);
   });
 
   it("adds passive and bond bonuses to the final score", () => {
@@ -69,14 +85,14 @@ describe("success calculator", () => {
       bondBonus: 0.1
     });
 
-    assert.equal(result.baseScore, 0.5);
-    assert.equal(result.finalScore, 0.65);
+    assert.equal(result.baseScore, 0.25);
+    assert.equal(result.finalScore, 0.4);
   });
 
-  it("clamps the final score between 5% and 95%", () => {
-    assert.equal(clampSuccessScore(-1), 0.05);
+  it("clamps the final score between 0% and 100%", () => {
+    assert.equal(clampSuccessScore(-1), 0);
     assert.equal(clampSuccessScore(0.5), 0.5);
-    assert.equal(clampSuccessScore(2), 0.95);
+    assert.equal(clampSuccessScore(2), 1);
   });
 
   it("clamps calculated final scores", () => {
@@ -87,7 +103,7 @@ describe("success calculator", () => {
         passiveBonus: 0,
         bondBonus: 0
       }).finalScore,
-      0.05
+      0
     );
     assert.equal(
       calculateSuccess({
@@ -96,7 +112,7 @@ describe("success calculator", () => {
         passiveBonus: 0.05,
         bondBonus: 0.15
       }).finalScore,
-      0.95
+      1
     );
   });
 });

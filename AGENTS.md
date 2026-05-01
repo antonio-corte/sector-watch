@@ -13,16 +13,23 @@ Use this priority order:
 1. docs/spec/01-locked-decisions-v1.md
 2. docs/spec/00-product-spec-v1.md
 3. docs/spec/02-gameplay-rules-spec-v1.md
-4. docs/spec/03-ui-ux-spec-v1.md
-5. docs/spec/04-content-system-spec-v1.md
-6. docs/spec/05-content-authoring-guide-v1.md
-7. docs/spec/06-acceptance-criteria-v1.md
-8. docs/spec/08-art-asset-pipeline-v1.md
-9. docs/spec/09-mvp-backlog-v1.md
-10. docs/spec/09A-mvp-backlog-asset-addendum-v1.md
-11. docs/spec/07-open-decisions-register-v1.md
+4. docs/spec/10-v2-visual-direction-v1.md
+5. docs/spec/03-ui-ux-spec-v1.md
+6. docs/spec/04-content-system-spec-v1.md
+7. docs/spec/05-content-authoring-guide-v1.md
+8. docs/spec/06-acceptance-criteria-v1.md
+9. docs/spec/08-art-asset-pipeline-v1.md
+10. docs/spec/11-v2-ui-backlog-v1.md
+11. docs/spec/09-mvp-backlog-v1.md
+12. docs/spec/09A-mvp-backlog-asset-addendum-v1.md
+13. docs/spec/07-open-decisions-register-v1.md
 
 If documents conflict, follow the higher-priority document.
+
+For V2 UI and visual polish, `docs/spec/10-v2-visual-direction-v1.md`
+defines the approved presentation direction. It may refine V1 placeholder
+visual treatment, but it must not override locked gameplay decisions, product
+vision, gameplay rules, acceptance criteria, or required UI interactions.
 
 ## Mandatory Workflow
 

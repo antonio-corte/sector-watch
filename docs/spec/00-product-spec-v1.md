@@ -272,7 +272,8 @@ After resolution:
 
 ## 15. Success Model
 
-- based on comparing team skills vs event requirements
+- based on how much of the event's required skill graph is covered by the team's capped skill graph
+- excess team skill above an individual requirement does not improve the base chance
 - influenced by:
   - team composition
   - passives

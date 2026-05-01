@@ -146,7 +146,7 @@ Compare:
 All 5 skills shown.
 
 ## 19. Result Explanation
-Short explanation text required.
+The result screen must make the outcome understandable from its data. V2 may omit prose explanation text when final chance, roll, graphs, bonuses, XP, and injuries are clear enough to infer the reason.
 
 ## 20. Result Flow
 Modal → dismiss → continue or end

@@ -97,6 +97,7 @@ public/assets/
     logo/
     wordmark/
   heroes/
+    level-up/
     portraits/
     roster-icons/
   events/
@@ -154,6 +155,14 @@ Required per hero:
 
 For MVP, the same portrait may be used for both portrait and roster display if it remains readable.
 
+V2 level-up celebration art is stored separately from portraits and bio art:
+
+```text
+public/assets/heroes/level-up/
+```
+
+These runtime assets are sourced from approved `docs/art/approved-assets/level_*` images and must be referenced through the asset manifest.
+
 ## 5.3 Event Assets
 
 Required:
@@ -195,6 +204,8 @@ Required:
 - event marker locations / visual anchors
 
 The map is visual only. The asset must not imply that exact geography affects travel time.
+
+Runtime copies for the V2 main menu background, V2 logo, and downtown map may be regenerated from approved masters with `npm run sync:visuals`. These runtime copies should target the current HiDPI display sizes so large surfaces are not upscaled inside the Phaser canvas. Generated runtime copies still require Product Owner visual approval if their appearance materially changes.
 
 ---
 
@@ -241,6 +252,10 @@ Recommended:
 - square aspect ratio
 - centered bust or half-body
 - readable at small roster sizes
+
+Runtime hero portrait copies may be regenerated from approved masters with `npm run sync:art`.
+The sync tool should prefer ImageMagick when available and may fall back to macOS `sips`.
+Generated runtime portraits still require Product Owner visual approval if their appearance materially changes.
 
 Runtime display sizes:
 - detail view: 256 x 256
