@@ -1,11 +1,13 @@
-# Dispatch Game – Product Spec V1
+# Sector Watch – Product Spec V1
 
 ---
 
 ## 1. Product Overview
 
 ### Working Title
-Dispatch (working title)
+Sector Watch
+
+Earlier project docs and code may still use `Dispatch MVP` or `Dispatch Game` as historical/internal names. The approved V2 product name is `Sector Watch`.
 
 ### Genre
 Single-player, session-based tactical dispatch strategy game

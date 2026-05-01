@@ -1,4 +1,4 @@
-# Dispatch Game – Locked Decisions V1
+# Sector Watch – Locked Decisions V1
 
 ---
 

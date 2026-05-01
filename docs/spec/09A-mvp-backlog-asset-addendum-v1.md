@@ -1,4 +1,4 @@
-# Dispatch Game – MVP Backlog Asset Addendum V1
+# Sector Watch – MVP Backlog Asset Addendum V1
 
 ## 1. Purpose
 

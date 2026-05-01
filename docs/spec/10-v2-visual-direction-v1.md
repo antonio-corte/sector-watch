@@ -51,6 +51,13 @@ The approved keystone assets define the visual feel for V2:
 - `docs/art/approved-assets/main.png`
 - `docs/art/approved-assets/logo_black.png`
 - `docs/art/approved-assets/logo_silver.png`
+- `docs/art/approved-assets/map_downtown.png`
+- `docs/art/approved-assets/bio_daystar.png`
+- `docs/art/approved-assets/bio_breakline.png`
+- `docs/art/approved-assets/bio_slipstream.png`
+- `docs/art/approved-assets/bio_ciruit.png`
+- `docs/art/approved-assets/bio_harbor.png`
+- `docs/art/approved-assets/bio_relay.png`
 - `docs/art/approved-assets/profile_daystar.png`
 - `docs/art/approved-assets/profile_daystar_injured.png`
 - `docs/art/approved-assets/profile_daystar_down.png`
@@ -89,7 +96,9 @@ They establish:
 
 UI should frame these assets cleanly. It should not compete with them.
 
-The approved `level_*` assets are celebration art for the level-up screen. They should be shown when the player is choosing a hero's end-of-shift skill increase, and they should not replace roster portraits or HR dossier bio art.
+The approved `bio_*` assets are HR dossier art. They should occupy the main hero-art column in the dossier and render over the dossier background without an additional profile portrait.
+
+The approved `level_*` assets are celebration art for the level-up screen. They should be shown when the player is choosing a hero's end-of-shift skill increase, and they should not replace roster portraits or HR dossier bio art. Level-up celebration art should be framed in a portrait-oriented rectangle and fit within that frame without cropping faces.
 
 When a hero is Injured or Down, V2 UI should use that hero's approved Injured or Down profile portrait wherever the portrait is the primary hero representation, including roster cards. Ready and other non-injured/non-down states should use the standard approved portrait unless a future state-specific portrait is approved.
 
@@ -289,8 +298,8 @@ The hero codename should remain visible beneath or at the bottom of the portrait
 
 Hero profile inspection should use the HR dossier direction.
 
-Recommended layout:
-- large hero portrait as primary image
+Approved layout:
+- large approved bio image as the primary hero-art column
 - structured personnel/info panel
 - skill star/radar chart panel
 - state and XP summary
@@ -298,7 +307,7 @@ Recommended layout:
 - injury/down status
 - reserved bio area
 
-The profile should feel official, clean, and readable.
+The dossier should not use profile portraits. The third/info section should avoid low-value operational-state repetition and focus on useful HR summary data such as passive tags, medical status, and bonds. The profile should feel official, clean, and readable.
 
 ### 7.8 Event Inspection
 
@@ -315,6 +324,19 @@ Must preserve:
 - dispatch action
 - hidden exact requirements
 - hidden success probability
+
+Current approved V2 inspection presentation:
+- full-map mission-file panel over the map
+- compact paused timer in the upper-left corner
+- clue titled `Incoming Request`
+- no duplicate mission file name
+- no frozen-time label
+- compact distance-band metadata
+- square assignment slots positioned to leave room for decision data
+- mini assigned-hero art in occupied slots without redundant `ASSIGNED` text
+- assigned-team radar on the right, blank until heroes are assigned
+- assigned-team radar uses a 10-point maximum per skill even for multi-hero teams
+- long request text must remain inside its box and may scroll when it overflows
 
 ### 7.9 Result Screen
 
@@ -348,6 +370,10 @@ These screens should continue the command-room and dossier language:
 - level-up choices
 - disabled skills at 10
 - no level-up choices for Level 12 heroes
+- manifest-backed grade badge on the end-of-shift mission review only
+- no grade repeated on level-up screens
+- approved `level_*` celebration image for the active level-up hero
+- level-up celebration image framed without cutting off faces
 
 ---
 
@@ -402,6 +428,7 @@ V2 polish passes only if:
 - inspection mode clearly communicates time pause
 - result explanations remain clear and data-first
 - no UI element overlaps important text, portraits, gauges, or buttons
+- fixed-height text areas either fit their content or provide a readable scroll treatment
 
 ---
 

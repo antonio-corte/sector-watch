@@ -309,11 +309,13 @@ Polish event inspection so it feels like opening a dispatch mission file.
 - full-map inspection panel with the paused timer preserved in the upper-left corner
 - assigned-team skill radar that starts blank and updates only from heroes assigned to slots
 - assigned-team skill radar uses the hero skill scale and caps each displayed combined skill at 10
+- long `Incoming Request` text remains inside the clue box, using a scroll treatment when needed
 
 ## Acceptance Criteria
 
 - Selecting an event fully pauses time.
 - Clue text remains readable.
+- Long clue text does not overflow its card.
 - Slots remain visible.
 - Distance band remains visible.
 - Exact requirements remain hidden.
@@ -391,6 +393,8 @@ Polish end-of-shift and level-up screens to match the V2 command-room and dossie
 - level-up choices
 - disabled skills at cap
 - Level 12 no-choice state
+- approved `level_*` celebration art for the active hero on the level-up screen
+- portrait-oriented level-up art frame that preserves the image aspect ratio and avoids face cropping
 
 ## Acceptance Criteria
 
@@ -401,6 +405,8 @@ Polish end-of-shift and level-up screens to match the V2 command-room and dossie
 - Success/fail/miss counts are visible.
 - XP and bond progress are visible.
 - Level-up choice behavior is unchanged.
+- Level-up screen shows the active hero's manifest-backed celebration art.
+- Level-up celebration art is framed without cutting off faces.
 - Skills at 10 are disabled.
 - Level 12 heroes do not show invalid level-up choices.
 

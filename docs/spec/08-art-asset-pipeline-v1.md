@@ -1,8 +1,8 @@
-# Dispatch Game – Art Asset Pipeline Spec V1
+# Sector Watch – Art Asset Pipeline Spec V1
 
 ## 1. Purpose
 
-This document defines how visual assets are planned, generated, reviewed, named, stored, integrated, and replaced for the Dispatch Game MVP.
+This document defines how visual assets are planned, generated, reviewed, named, stored, integrated, and replaced for the Sector Watch MVP.
 
 The goal is to keep the project buildable while allowing the visual style to improve over time.
 
@@ -97,6 +97,7 @@ public/assets/
     logo/
     wordmark/
   heroes/
+    bios/
     level-up/
     portraits/
     roster-icons/
@@ -155,13 +156,21 @@ Required per hero:
 
 For MVP, the same portrait may be used for both portrait and roster display if it remains readable.
 
+V2 HR dossier bio art is stored separately from portraits:
+
+```text
+public/assets/heroes/bios/
+```
+
+These runtime assets are sourced from approved `docs/art/approved-assets/bio_*` images and must be referenced through the asset manifest. Bio art is used by the HR dossier and should not replace roster portraits.
+
 V2 level-up celebration art is stored separately from portraits and bio art:
 
 ```text
 public/assets/heroes/level-up/
 ```
 
-These runtime assets are sourced from approved `docs/art/approved-assets/level_*` images and must be referenced through the asset manifest.
+These runtime assets are sourced from approved `docs/art/approved-assets/level_*` images and must be referenced through the asset manifest. Level-up art should be displayed in a portrait-oriented frame using aspect-ratio-preserving fit so faces are not cropped.
 
 ## 5.3 Event Assets
 
@@ -256,6 +265,7 @@ Recommended:
 Runtime hero portrait copies may be regenerated from approved masters with `npm run sync:art`.
 The sync tool should prefer ImageMagick when available and may fall back to macOS `sips`.
 Generated runtime portraits still require Product Owner visual approval if their appearance materially changes.
+Runtime backup folders such as `public/assets/heroes/portraits/_originals_1254/` are local recovery artifacts only. They should not be referenced by the manifest or committed unless the Product Owner explicitly approves adding backup originals to source control.
 
 Runtime display sizes:
 - detail view: 256 x 256
@@ -290,6 +300,19 @@ Recommended:
 - 1920 x 1080 source
 - designed for desktop browser
 - should not include tiny critical details
+
+## 7.6 Level-Up Celebration Art
+
+Recommended:
+- portrait-oriented source image
+- face and upper body should remain readable inside a UI card
+- no text baked into the image
+- approved background may be included in the source image
+
+Runtime display:
+- use a portrait-oriented frame
+- preserve source aspect ratio
+- fit image inside the frame rather than cropping important facial detail
 
 ---
 

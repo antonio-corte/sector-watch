@@ -1,4 +1,4 @@
-# Dispatch Game – Gameplay Rules Spec V1
+# Sector Watch – Gameplay Rules Spec V1
 
 ---
 

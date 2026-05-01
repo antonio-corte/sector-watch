@@ -1,4 +1,4 @@
-# Dispatch Game – Content System Spec V1
+# Sector Watch – Content System Spec V1
 
 ---
 

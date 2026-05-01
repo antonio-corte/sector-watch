@@ -1,4 +1,4 @@
-# Dispatch Game – UI/UX Spec V1
+# Sector Watch – UI/UX Spec V1
 
 ## 1. Purpose
 This document defines the MVP user interface, interaction model, screen flow, and visual behavior for the desktop web version of the game.
@@ -81,7 +81,7 @@ Inspection Mode:
 
 ## 10. Hero Detail Window
 Shows:
-- portrait
+- V2 HR dossier bio image
 - codename
 - level
 - XP
@@ -103,6 +103,13 @@ Shows:
 - distance
 - heroes
 - dispatch button
+
+V2 presentation refinements:
+- clue is titled `Incoming Request`
+- long clue/request text must remain inside its card and may scroll when it overflows
+- assignment uses bottom roster drag-and-drop into square slots
+- occupied slots show mini assigned-hero art instead of redundant assigned text
+- assigned-team radar may be shown, but it must not reveal exact requirements or success chance before dispatch
 
 Hidden:
 - requirements
@@ -154,16 +161,19 @@ Modal → dismiss → continue or end
 ## 21. End-of-Shift Summary
 Shows:
 - grade
+- grade badge
 - success/fail/miss
 - XP
 - bond progress
 
 ## 22. Level-Up Flow
 - post shift
+- show the active hero's approved level-up celebration image
 - choose 1 skill
 - +1
 - skills at 10 are disabled
 - no level-up choices are shown for Level 12 heroes
+- do not repeat the shift grade on level-up screens
 
 ## 23. Main Menu
 - Start Shift

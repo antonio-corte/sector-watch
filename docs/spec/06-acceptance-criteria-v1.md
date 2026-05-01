@@ -36,6 +36,7 @@ Player must be able to:
 ## UI Criteria
 
 - UI is readable
+- text in fixed-size panels does not overflow; long text is clipped, wrapped, or scrollable
 - hero states are clear
 - events are distinguishable
 - interactions work (drag/drop)
