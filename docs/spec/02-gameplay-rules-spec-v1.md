@@ -186,12 +186,75 @@ Team skill above the required skill does not increase coverage for that skill.
 Construct two 5-axis skill graphs:
 
 - required_graph from event_required_skills
-- covered_graph from covered_skill values
+- covered_graph from covered_skill values (per §8.2)
 
+```text
 base_score = area(covered_graph) / area(required_graph)
+```
 
-If covered_graph fully covers required_graph, base_score = 1.0.
-If covered_graph covers 50% of required_graph area, base_score = 0.5.
+If `area(required_graph) = 0`, then `base_score = 1`.
+
+#### 8.3.1 Polygon Area Formula
+
+Each graph is a closed polygon traced from the origin out along five evenly-spaced
+axes — one per skill, in the canonical order Combat, Intellect, Vigor, Charm,
+Mobility — with each vertex placed at distance `value_i` along axis `i`.
+
+The polygon is decomposed into 5 triangles sharing the origin. Adjacent axis
+vertices `v_i` and `v_(i+1 mod 5)` form the third side of each triangle, and the
+angle between adjacent axes is constant `θ = 2π / 5`. Each triangle's area is
+`(1/2) · v_i · v_(i+1) · sin(θ)`. Summing across all five gives:
+
+```text
+area(graph) = sin(2π/5) / 2 · Σ_{i=0..4}  max(value_i, 0) · max(value_(i+1 mod 5), 0)
+```
+
+The leading constant `sin(2π/5) / 2` is shared by both `area(covered_graph)` and
+`area(required_graph)` and therefore cancels in the ratio. Only the sum of
+adjacent-skill products matters for `base_score`.
+
+#### 8.3.2 Why Area Coverage (Design Intent)
+
+Area coverage is intentionally non-linear in per-axis coverage: a skill that
+contributes to two adjacent triangles drops two products toward zero when it
+goes uncovered. This is the design fix V1's averaged-ratio formula was missing —
+under averaging, a missing axis costs only `1 / SKILLS.length` of the score, so
+an asymmetric requirement could be passed with one weak hero. Under area
+coverage, missing a required axis collapses both triangles touching that axis
+and disproportionately reduces the base score, so meeting EACH required skill
+matters, not just the average.
+
+#### 8.3.3 Worked Example
+
+Inputs (one mission, one team):
+
+- `required = (combat=10, intellect=6, vigor=6, charm=8, mobility=8)`
+- `team     = (combat=5,  intellect=12, vigor=3, charm=2, mobility=8)`
+
+Step 1 — covered skills per §8.2 (`covered_i = min(team_i, required_i)`):
+
+- `covered  = (combat=5,  intellect=6,  vigor=3, charm=2, mobility=8)`
+
+Step 2 — adjacent-skill product sum (axis order Combat → Intellect → Vigor → Charm → Mobility → Combat):
+
+- required: `10·6 + 6·6 + 6·8 + 8·8 + 8·10 = 60 + 36 + 48 + 64 + 80 = 288`
+- covered:  ` 5·6 + 6·3 + 3·2 + 2·8 + 8·5  = 30 + 18 +  6 + 16 + 40 = 110`
+
+Step 3 — base score (the `sin(2π/5)/2` constant cancels):
+
+```text
+base_score = 110 / 288 ≈ 0.3819
+```
+
+For comparison, the V1 averaged-ratio formula on the same inputs would give
+`mean(0.5, 1.0, 0.5, 0.25, 1.0) = 0.65`. V2's area-coverage formula scores the
+team materially lower because the two weak axes (charm, vigor) sit between two
+others that are also under-covered, collapsing two triangles each. This is the
+intended correction.
+
+This worked example is pinned by the test fixture
+`tests/successCalculator.test.ts → "T31 worked example — area-coverage base
+score for an asymmetric requirement"`.
 
 ---
 
@@ -203,7 +266,19 @@ final_score = base_score + passive_bonus + bond_bonus
 
 ### 8.5 Clamp Final Score
 
+```text
 final_score = clamp(final_score, 0.0, 1.0)
+```
+
+The clamp bounds are `[0, 1]` (V2 amendment, ratified per T30). Earlier draft
+language used `[0.05, 0.95]` to guarantee tail-probability upsets — a 5% chance
+the team still loses when fully-equipped, and a 5% chance they still win when
+under-equipped. The V2 area-coverage formula (§8.3) is materially more
+demanding than the V1 averaged-ratio formula it replaces, and tail-probability
+upsets are explicitly out of design intent: outcomes should be deterministic
+functions of team composition versus requirement, not coin flips on a stacked
+deck. See `docs/spec/07-open-decisions-register-v1.md` for the resolution
+record.
 
 ---
 
@@ -423,10 +498,12 @@ If `total_missions = 0`, grade is D.
 
 Grade rules:
 - S: all missions succeeded
-- A: no failures, but the shift was not perfect
+- A: no failures and at least one success, but the shift was not perfect
 - B: failures exist and success rate is at least 70%
 - C: failures exist and success rate is at least 50%
-- D: failures exist and success rate is below 50%
+- D: success rate is below 50%, including all-miss shifts
+
+All-miss shifts (`successes = 0`, `failures = 0`, `misses > 0`) grade as D.
 
 Injuries, XP, and bond progress are displayed as shift metrics but do not affect the grade.
 

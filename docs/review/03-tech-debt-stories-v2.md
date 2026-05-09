@@ -23,31 +23,31 @@ Re-confirmed against current code as of this review:
 | T2 | Restore Locked Travel/Resolution/Rest Timers | P0 | **DEFERRED** — Product Owner intentionally keeping `TEST_MISSION_TIMER_SECONDS = 5` during V2 polish phase. Restore before content tuning / first playtest. |
 | T3 | Restore Locked Shift Duration | P0 | **DEFERRED** — Product Owner intentionally keeping `TEST_SHIFT_DURATION_SECONDS = 180` during V2 polish phase. Restore before content tuning / first playtest. |
 | T4 | Restore Full Scenario Availability | P0 | **DEFERRED** — Product Owner intentionally keeping `TEST_MAX_SCENARIOS_PER_SHIFT = 6` during V2 polish phase. Restore before content tuning / first playtest. |
-| T5 | Implement Seedable RNG | P0 | **NOT FIXED** — `Math.random()` still everywhere |
-| T6 | Phase-Biased Event Spawn Pacing | P0 | **NOT FIXED** — flat `EVENT_SPAWN_INTERVAL_SECONDS = 8` |
-| T7 | Replace Per-Frame Render Signature With Counter | P1 | **NOT FIXED** — `getEventRenderSignature` still hashes via string concat per frame |
-| T8 | Eliminate Per-Frame Cloning in Spawn Manager | P1 | **NOT FIXED** — double-clone in `expireActiveEvents` still present |
-| T9 | Eliminate Per-Frame Cloning in Travel Timer | P1 | **NOT FIXED** — `updateTravelMissions` still rebuilds array every frame |
-| T10 | Cache HUD Strings; setText on Change | P1 | **NOT FIXED** — extended to `updateMapTimerChip` |
-| T11 | Pool Event/Mission Markers | P1 | **NOT FIXED** — `renderEventMarkers` still destroys+rebuilds containers |
-| T12 | Pool Modal Panels | P1 | **NOT FIXED** — V2 added more panels, none pooled |
-| T13 | Single-Pass Mission Phase Histogram | P1 | **NOT FIXED** — five `.filter().length` passes every frame, displayed nowhere in V2 UI |
-| T14 | Stop Per-Frame Reserved Visual Slots Allocation | P1 | **NOT FIXED** |
-| T15 | Index Bonds by Canonical Pair Key | P2 | **NOT FIXED** |
-| T16 | Index Scenarios and Heroes by ID | P2 | **NOT FIXED** — scene still calls `.find` directly |
-| T17 | Index Travel Missions by Event ID | P2 | **NOT FIXED** |
-| T18 | Drive HeroState From MissionPhase via Transition Table | P2 | **NOT FIXED** — five sequential `if` blocks unchanged |
-| T19 | Replace If-Chain in updateTravelMission | P2 | **NOT FIXED** |
-| T20 | Extract ShiftRuntime From GameplayScene | P3 | **WORSE** — scene grew from 1984 to 3091 lines |
+| T5 | Implement Seedable RNG | P0 | **Implemented 2026-05-02** — seeded per-shift RNG now feeds scenario order, mission duration rolls, and outcome rolls |
+| T6 | Phase-Biased Event Spawn Pacing | P0 | **Implemented 2026-05-02** — early/mid/late intervals and seeded phase/difficulty-weighted scenario picks |
+| T7 | Replace Per-Frame Render Signature With Counter | P1 | **Implemented 2026-05-02** — marker redraw dirty-check now uses revision counters instead of string signatures |
+| T8 | Eliminate Per-Frame Cloning in Spawn Manager | P1 | **Implemented 2026-05-02** — timer-only ticks mutate owned state in place; expiration no longer double-clones events |
+| T9 | Eliminate Per-Frame Cloning in Travel Timer | P1 | **Implemented 2026-05-02** — timer-only ticks keep mission/array references stable; phase changes rebuild only changed entries |
+| T10 | Cache HUD Strings; setText on Change | P1 | **Implemented 2026-05-02** — hot-path HUD labels skip unchanged `setText`; map timer formats only on displayed-second/mode changes |
+| T11 | Pool Event/Mission Markers | P1 | **Implemented 2026-05-02** — `markerPool` / `markerSlots` reuse fixed map slots; render mutates pooled GameObjects |
+| T12 | Pool Modal Panels | P1 | **Implemented 2026-05-02** — inspection, hero detail, mission result, level-up, and end-of-shift panels are pooled; assignment slots reuse pooled mini-cards |
+| T13 | Single-Pass Mission Phase Histogram | P1 | **Superseded by T34 2026-05-02** — dead mission-status path removed instead of optimizing invisible UI |
+| T14 | Stop Per-Frame Reserved Visual Slots Allocation | P1 | **Implemented 2026-05-02** — reserved mission visual slots now flow as a bitmask, avoiding per-frame array/Set allocation |
+| T15 | Index Bonds by Canonical Pair Key | P2 | **Implemented 2026-05-02** — runtime bonds now use canonical-key `BondStore`; save format remains array-backed |
+| T16 | Index Scenarios and Heroes by ID | P2 | **Implemented 2026-05-02** — scenario and hero repositories now expose Map-backed ID lookups; scene lookup paths use accessors |
+| T17 | Index Travel Missions by Event ID | P2 | **Implemented 2026-05-02** — scene stores travel missions in an event-id Map and result handlers use O(1) lookups |
+| T18 | Drive HeroState From MissionPhase via Transition Table | P2 | **Implemented 2026-05-02** — travel timer emits phase-change updates and scene applies hero states through one guarded phase map |
+| T19 | Replace If-Chain in updateTravelMission | P2 | **Implemented 2026-05-02** — `updateTravelMission` now dispatches through one handler table keyed by mission phase |
+| T20 | Extract ShiftRuntime From GameplayScene | P3 | **IN PROGRESS 2026-05-02** — T20a/T20b/T20c1/T20c2/T20c3/T20d1/T20d2 introduced `ShiftRuntime`, moved reset-time state, timer/spawn/travel ticks, dispatch, result payload/dismissal mutations, level-up selection mutation, and hero-state transition mutation behind a no-Phaser runtime boundary |
 | T21 | Extract Modal Panel Helper | P3 | **WORSE** — V2 added more panels, all built inline |
 | T22 | Extract UI Theme Constants | P3 | **PARTIAL** — V2Color exists; literal hex still scattered in scenes |
-| T23 | Reconcile Duplicate Bond-Lookup APIs | P3 | **NOT FIXED** |
-| T24 | Remove Redundant outcomeReadyEventIds | P3 | **NOT FIXED** |
-| T25 | Replace setData/getData on Hit Zones With Closures | P3 | **NOT FIXED** |
-| T26 | Collapse playerProfile Round-Trip | P3 | **NOT FIXED** |
-| T27 | Cache Hero Codename Map at Module Scope | P3 | **NOT FIXED** |
-| T28 | Compute Mission Rewards Once | P3 | **NOT FIXED** |
-| T29 | Reconcile resetShiftRuntimeState and create | P3 | **NOT FIXED** |
+| T23 | Reconcile Duplicate Bond-Lookup APIs | P3 | **Implemented 2026-05-02** — T15 subsumed this with the canonical `getBondFromStore` Map accessor |
+| T24 | Remove Redundant outcomeReadyEventIds | P3 | **Implemented 2026-05-02** — T17/T18 removed the redundant Set; result readiness now derives from mission phase |
+| T25 | Replace setData/getData on Hit Zones With Closures | P3 | **Implemented 2026-05-02** — roster drag/drop now captures hero/card state via closures; no scene `setData`/`getData` remains |
+| T26 | Collapse playerProfile Round-Trip | P3 | **Implemented 2026-05-02** — profile normalization now builds saved shape directly in one hero pass and one bond sanitization |
+| T27 | Cache Hero Codename Map at Module Scope | P3 | **Implemented 2026-05-02** — bond summaries now use the cached `getHeroById` accessor instead of rebuilding a codename Map |
+| T28 | Compute Mission Rewards Once | P3 | **Implemented 2026-05-02** — mission result payloads cache resolution, XP awards, and bond progress for preview and dismissal |
+| T29 | Reconcile resetShiftRuntimeState and create | P3 | **Implemented 2026-05-02** — shift runtime fields initialize once in `resetShiftRuntimeState`; `create` only builds scene objects |
 
 ---
 
@@ -126,6 +126,101 @@ This story supersedes the original T1 with the additional preview-vs-resolution 
 
 ---
 
+### T45 — Fix Shift Grade For All-Miss Shifts (Spec + Code)
+
+**Story.** As the Product Owner, I want a shift in which the player misses every
+event to grade as a failure, not a satisfactory pass, so the grade actually
+reflects performance and the design intent of "missing events is bad" is
+honored.
+
+**Discovery.** Surfaced from playtest 2026-05-01: a shift with `successes=0,
+failures=0, misses=N>0` graded as A. Player flagged it as nonsense — A is
+documented as "satisfactory shift with a few misses," not "missed everything."
+
+**Problem.** Both the spec and the code define grade A by the rule "no failures
+and not perfect," with no clause requiring at least one success. The result is
+that an all-miss shift trips the A branch before the rate-based branches can
+classify it.
+
+Code path — `src/systems/shiftGrade.ts:33-55`:
+
+```text
+1. totalMissions === 0           → D
+2. successes === totalMissions   → S
+3. failures === 0                → A   ← all-miss falls through here
+4. successRate >= 0.70           → B
+5. successRate >= 0.50           → C
+6. otherwise                     → D
+```
+
+For `successes=0, failures=0, misses=N>0`: rule 1 false, rule 2 false (0 ≠ N),
+rule 3 true → A. The rate-based rules never run.
+
+Spec text matches the buggy code:
+- `docs/spec/02-gameplay-rules-spec-v1.md` §17.2 — "A: no failures, but the
+  shift was not perfect."
+- `docs/spec/01-locked-decisions-v1.md` §15A — "A: non-perfect shift with
+  `failures = 0`."
+
+Neither requires `successes > 0`. The literal spec permits the bug.
+
+The existing test `tests/shiftGrade.test.ts → "awards A for a non-perfect shift
+with no failures"` uses `successes=5, misses=1`, which is the *intended* A
+case. It does not exercise the all-miss case, which is why CI never caught
+this.
+
+**Decision recorded.** Option 1 chosen: A grade requires at least one success
+in addition to zero failures. All-miss shifts fall through to the rate-based
+grades and land in D (since `success_rate = 0 < 0.50`). This preserves the
+existing A interpretation for "mostly succeeded with a few misses" and only
+fixes the all-miss case. (Option 2 considered — collapse A entirely into the
+rate-based grades — but rejected as a larger disruption to authored content
+balance.)
+
+**Scope.**
+- `src/systems/shiftGrade.ts:42` — change rule 3 from `metrics.failures === 0`
+  to `metrics.failures === 0 && metrics.successes > 0`. Update the explanatory
+  comment at lines 20-22 to record the V2 amendment.
+- `tests/shiftGrade.test.ts` — add a test case for the all-miss scenario:
+  `successes=0, failures=0, misses=3` should grade as `D` with score `0`.
+  Update or add a comment on the existing "awards A for a non-perfect shift
+  with no failures" test confirming it still pins the intended A case
+  (`successes=5, misses=1`).
+- `docs/spec/02-gameplay-rules-spec-v1.md` §17.2 — replace the A grade rule
+  with: "A: no failures and at least one success, but the shift was not
+  perfect (i.e., misses exist)." Add a short note that an all-miss shift
+  grades as D.
+- `docs/spec/01-locked-decisions-v1.md` §15A — replace `A: non-perfect shift
+  with failures = 0` with `A: non-perfect shift with failures = 0 and
+  successes > 0`. Add the same all-miss = D note.
+- `docs/spec/07-open-decisions-register-v1.md` — add a "Resolved" entry: T45,
+  Option 1 chosen, dated 2026-05-01, rationale captured.
+
+**Acceptance Criteria.**
+- All-miss shift (`successes=0, failures=0, misses=N>0`) grades as D with
+  `score = 0`.
+- Existing A case (`successes=5, failures=0, misses=1`) still grades as A.
+- Spec text and code match: the A rule explicitly requires `successes > 0`.
+- A new test case in `tests/shiftGrade.test.ts` pins the all-miss = D
+  outcome and would fail on the pre-fix code.
+- Open Decisions Register records the resolution.
+
+**Codex Prompt.** In `src/systems/shiftGrade.ts`, change the A branch in
+`getGrade` from `metrics.failures === 0` to
+`metrics.failures === 0 && metrics.successes > 0`. Update the
+header comment to record the V2 amendment. Add a test in
+`tests/shiftGrade.test.ts` asserting that `metrics({ misses: 3 })` grades as
+`{ grade: "D", score: 0 }`. Amend `docs/spec/02-gameplay-rules-spec-v1.md`
+§17.2, `docs/spec/01-locked-decisions-v1.md` §15A, and add a "Resolved" entry
+to `docs/spec/07-open-decisions-register-v1.md` per the scope above.
+
+**Origin.** Playtest finding, 2026-05-01. Not previously logged in V1 review;
+surfaces a long-standing bug masked by content authoring (most playtest shifts
+have at least one success or failure, so the all-miss path was never
+exercised).
+
+---
+
 ## P1 — Hot-Path Issues Introduced By V2
 
 ### T33 — Stop Per-Frame `updateMapTimerChip` setText
@@ -145,6 +240,8 @@ This story supersedes the original T1 with the additional preview-vs-resolution 
 ---
 
 ### T34 — Remove Dead `updateMissionStatusText` Path
+
+**Status.** Implemented 2026-05-02 — dead field, call sites, and method removed.
 
 **Story.** As a developer, I want code paths that compute values shown nowhere in the V2 UI to be removed, so that GC pressure does not pay for invisible features.
 
@@ -221,11 +318,13 @@ The migration is incomplete. Updating an accent color still requires touching `G
 
 ### T38 — Deduplicate `MAX_SKILL_VALUE` and `INSPECTION_RADAR_MAX_SKILL_VALUE`
 
+**Status.** Implemented 2026-05-08. Canonical `SKILL_VALUE_MIN = 1` and `SKILL_VALUE_MAX = 10` now live in `src/types/content.ts` alongside `SKILLS`. `levelUpSystem.ts` and `eventInspectionPanel.ts` import the canonical constant; `MAX_SKILL_VALUE` and `INSPECTION_RADAR_MAX` consts deleted. Tests (`levelUpSystem.test.ts`, `shiftRuntime.test.ts`) updated to import from `content.ts`. `git grep "MAX_SKILL_VALUE\\|INSPECTION_RADAR_MAX" src/ tests/` returns only doc-comment references in `content.ts` warning future authors not to reintroduce the duplicates.
+
 **Story.** As a developer, I want one constant for "maximum skill value", so that the locked 1-10 skill range exists in exactly one place.
 
 **Problem.** Locked Decisions §7.2 mandates skill range 1-10. Code has two constants:
 - `MAX_SKILL_VALUE = 10` in `src/systems/levelUpSystem.ts:9`
-- `INSPECTION_RADAR_MAX_SKILL_VALUE = 10` in `src/scenes/GameplayScene.ts:124`
+- `INSPECTION_RADAR_MAX = 10` in `src/ui/panels/eventInspectionPanel.ts:39` (post-T41.5)
 
 Same fact, two declarations. Lift into `src/types/content.ts` alongside the `SKILLS` constant.
 
@@ -241,18 +340,20 @@ Same fact, two declarations. Lift into `src/types/content.ts` alongside the `SKI
 
 ### T39 — Move `getAssignedTeamSkillTotals` Cap Out Of Aggregation
 
-**Story.** As a developer, I want `getAssignedTeamSkillTotals` to return raw aggregated team skills, so that the radar's display cap doesn't leak into a method that should be reusable.
+**Status.** Implemented 2026-05-08. Aggregation extracted to `src/ui/teamSkills.ts:aggregateAssignedTeamSkills` (Phaser-free, unit-testable). `eventInspectionPanel.ts:updateRadar` calls it for raw uncapped totals; the `Math.min(totals[skill], INSPECTION_RADAR_MAX)` clamp now applies once at the `getRadarPoint` call inside `drawInspectionRadar`. Vertex value-text shows the raw value (so a Combat=14 team reads "14" while its polygon vertex sits on the 10-axis — honest data per the ticket's "tooltip 'your team Combat: 14'" example). Test coverage: `tests/teamSkills.test.ts` (4 cases incl. raw-14 assertion).
 
-**Problem.** `getAssignedTeamSkillTotals` (line 1455) returns skill totals already capped at `INSPECTION_RADAR_MAX_SKILL_VALUE = 10` per axis. That's a *display* concern from V2.8 ("assigned-team radar uses a 10-point maximum per skill"). Capping in the aggregation function means the data is lossy — if any other consumer wants raw team totals (e.g., for tooltip "your team Combat: 14"), they get 10. The cap belongs at the rendering site.
+**Story.** As a developer, I want raw aggregated team skills, so that the radar's display cap doesn't leak into a method that should be reusable.
 
-**Scope.** Make `getAssignedTeamSkillTotals` return raw uncapped totals. Apply `Math.min(value, INSPECTION_RADAR_MAX_SKILL_VALUE)` only inside `updateInspectionTeamRadar` when computing the radar point geometry.
+**Problem.** `eventInspectionPanel.ts:updateRadar` (line 194-212) accumulates per-axis totals while clamping each addition to `INSPECTION_RADAR_MAX = 10`. That's a *display* concern from V2.8 ("assigned-team radar uses a 10-point maximum per skill"). Capping inside the accumulation loop means the data is lossy — if any other consumer wants raw team totals (e.g., for tooltip "your team Combat: 14"), they get 10. The cap belongs at the rendering site.
+
+**Scope.** Aggregate uncapped totals. Apply `Math.min(value, INSPECTION_RADAR_MAX)` only inside `drawInspectionRadar` at the `getRadarPoint` call where geometry is derived from the value.
 
 **Acceptance Criteria.**
-- `getAssignedTeamSkillTotals` returns raw sums.
-- Radar display still caps each axis visually at 10.
+- `updateRadar` accumulates raw uncapped totals.
+- `drawInspectionRadar` clamps each axis visually at 10 only when computing the radar point.
 - Test exercises an "above 10" case to confirm aggregation is correct.
 
-**Codex Prompt.** In `src/scenes/GameplayScene.ts`, remove the `Math.min(...)` cap from `getAssignedTeamSkillTotals`. Move the cap into `updateInspectionTeamRadar` at the radar-point computation step.
+**Codex Prompt.** In `src/ui/panels/eventInspectionPanel.ts`, remove the `Math.min(INSPECTION_RADAR_MAX, ...)` clamp from `updateRadar`. Apply the cap inside `drawInspectionRadar` at the `getRadarPoint(...totals[skill]...)` call. Add a unit test that asserts a four-hero team with combined Combat 14 produces totals.combat === 14 (not 10).
 
 ---
 
@@ -306,6 +407,9 @@ Each module exports a builder that takes a Phaser scene and panel-specific data,
 
 ### T42 — Rename `configureSceneForSharpLogicalViewport`
 
+**Status.** Implemented 2026-05-08 — renamed to `applyHiDpiCamera` in `src/ui/renderResolution.ts` and at both call sites (`MainMenuScene`, `GameplayScene`). Comment block above the function still describes the same behavior; new name now matches it.
+
+
 **Story.** As a developer, I want the HiDPI helper to have a name that describes what it does, so that the next person doesn't try to "fix" it.
 
 **Problem.** `configureSceneForSharpLogicalViewport` was the function whose first implementation broke layout, then was emptied to a no-op, then rewritten with `centerOn`. The name is aspirational rather than descriptive — every reader has to read the body to understand it sets camera zoom for HiDPI rendering. Suggested name: `applyHiDpiCamera` or `setupRetinaCamera`.
@@ -321,6 +425,9 @@ Each module exports a builder that takes a Phaser scene and panel-specific data,
 ---
 
 ### T43 — Move Tiny Formatting Helpers Out Of GameplayScene
+
+**Status.** Implemented 2026-05-08. `src/ui/format.ts` now hosts `formatLabel` and `formatInjuryCount` as Phaser-free pure functions (importable under `node:test`). `GameplayScene` deletes both private methods, drops the now-unused `InjuryCount` type import, and calls the module functions directly. 7 unit tests in `tests/format.test.ts`. Scene shrinkage: 1605 → 1590 lines (–15).
+
 
 **Story.** As a developer, I want UI formatting helpers to live in a UI utility module, so that the scene stops being a string-format dumping ground.
 
@@ -347,6 +454,8 @@ Some are fully pure functions; others read constants. None require scene access.
 
 ### T44 — Cache Hero Codename Lookup For Bond Summaries (Followup To T27)
 
+**Status.** Implemented 2026-05-08 — verified by audit. `GameplayScene.getHeroBondSummary` (line 1370) calls `getHeroById(otherHeroId)?.codename` per row; the per-call codename Map is gone. Subsumed by T16's hero-id Map index in `heroRepository.ts`.
+
 **Story.** As a developer, I want bond-summary text to use the cached hero-by-id index instead of building a fresh Map per call.
 
 **Problem.** Same as V1 T27, but worth re-flagging because the V2 HR dossier opens this code path more often (`getHeroBondSummary` was previously inside the basic detail panel; V2's HR dossier reuses it). The cost grows with how often the panel opens.
@@ -365,15 +474,17 @@ Some are fully pure functions; others read constants. None require scene access.
 The original V1 ordering still applies for unfixed items. New items slot in:
 
 1. **First — correctness:**
-   - **T32** (subsumes T1) — injury penalty in resolution, with the new preview-vs-resolution coherence requirement. Highest priority: this is a player-visible bug where the dispatch preview disagrees with the resolution roll.
-   - **T31** (spec amendment) — documentation only; ratify the area-coverage formula in the locked specs. Code is already correct.
-   - **T30** (clamp bounds) — needs Product Owner decision (Option A vs B); then sync code/spec/tests.
+   - **T32** (subsumes T1) — injury penalty in resolution, with the new preview-vs-resolution coherence requirement. Highest priority: this is a player-visible bug where the dispatch preview disagrees with the resolution roll. **Resolved 2026-05-01.**
+   - **T31** (spec amendment) — documentation only; ratify the area-coverage formula in the locked specs. Code is already correct. **Resolved 2026-05-01.**
+   - **T30** (clamp bounds) — Option B chosen; spec sync recorded. **Resolved 2026-05-01.**
+   - **T45** (shift grade for all-miss shifts) — playtest-discovered correctness bug. Decision recorded (Option 1). One-line code fix + spec amendments + new test fixture. **Implemented 2026-05-02.**
 
 2. **Deferred during V2 polish phase (Product Owner directive):**
    - **T2, T3, T4** (TEST constants) — restore before content tuning / first playtest, not during V2 visual work.
 
 3. **Then — RNG and content scope (when ready for tuning):**
-   - **T5, T6** (seedable RNG, phase-biased spawns) — coordinated with T2/T3/T4 lifecycle.
+   - **T5** (seedable RNG) — **Implemented 2026-05-02.**
+   - **T6** (phase-biased spawns) — **Implemented 2026-05-02.**
 
 3. **Then — structural enabler for everything below:**
    - **T20, T41** (ShiftRuntime extraction + V2 panel extraction). These two are the unlock for safer follow-up work.

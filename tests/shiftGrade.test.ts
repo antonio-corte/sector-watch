@@ -21,7 +21,7 @@ describe("shift grade", () => {
     assert.equal(result.grade, "S");
   });
 
-  it("awards A for a non-perfect shift with no failures", () => {
+  it("awards A for a non-perfect shift with no failures and at least one success", () => {
     const result = calculateShiftGrade(metrics({
       successes: 5,
       misses: 1
@@ -29,6 +29,13 @@ describe("shift grade", () => {
 
     assert.equal(result.score, 83);
     assert.equal(result.grade, "A");
+  });
+
+  it("awards D for an all-miss shift", () => {
+    assert.deepEqual(calculateShiftGrade(metrics({ misses: 3 })), {
+      grade: "D",
+      score: 0
+    });
   });
 
   it("uses success percentage for B/C/D once failures exist", () => {

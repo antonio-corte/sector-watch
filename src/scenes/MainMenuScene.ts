@@ -2,7 +2,7 @@ import Phaser from "phaser";
 
 import { AssetManifest } from "../assets/asset-manifest";
 import { getBrowserProfileStorage, resetPlayerProfile } from "../systems/playerProfile";
-import { configureSceneForSharpLogicalViewport, getLogicalGameSize } from "../ui/renderResolution";
+import { applyHiDpiCamera, getLogicalGameSize } from "../ui/renderResolution";
 import { setV2SceneBackground, V2Color, V2TextStyle } from "../ui/visualTheme";
 
 const MAIN_MENU_BACKGROUND_KEY = "main-menu-background";
@@ -19,7 +19,7 @@ export class MainMenuScene extends Phaser.Scene {
   }
 
   create(): void {
-    configureSceneForSharpLogicalViewport(this);
+    applyHiDpiCamera(this);
 
     const { width, height } = getLogicalGameSize();
     const artBandHeight = 520;
@@ -52,7 +52,7 @@ export class MainMenuScene extends Phaser.Scene {
 
   private addBottomCommandStrip(width: number, height: number, y: number): void {
     this.add
-      .rectangle(0, y, width, height - y, 0x000000)
+      .rectangle(0, y, width, height - y, V2Color.background.solid.value)
       .setOrigin(0)
       .setStrokeStyle(2, V2Color.border.subtle.value, 0.7);
 

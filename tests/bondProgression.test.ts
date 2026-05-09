@@ -6,6 +6,7 @@ import {
   createInitialBondStates,
   deriveBondLevel
 } from "../src/systems/bondProgression.ts";
+import { bondStoreToArray, createBondStore } from "../src/systems/bondStore.ts";
 import type { BondState } from "../src/types/content.ts";
 
 const bond = (heroAId: string, heroBId: string, points: number): BondState => ({
@@ -53,7 +54,7 @@ describe("bond progression", () => {
 
   it("awards one bond point to every pair in a successful shared mission", () => {
     const result = awardSharedMissionBondProgress(
-      createInitialBondStates(["hero1", "hero2", "hero3"]),
+      createBondStore(createInitialBondStates(["hero1", "hero2", "hero3"])),
       ["hero1", "hero2", "hero3"],
       "success"
     );
@@ -70,23 +71,23 @@ describe("bond progression", () => {
   });
 
   it("does not award bond progress on failure", () => {
-    const initialBonds = [bond("hero1", "hero2", 2)];
+    const initialBonds = createBondStore([bond("hero1", "hero2", 2)]);
     const result = awardSharedMissionBondProgress(initialBonds, ["hero1", "hero2"], "failure");
 
-    assert.deepEqual(result.bonds, initialBonds);
+    assert.deepEqual(bondStoreToArray(result.bonds), bondStoreToArray(initialBonds));
     assert.deepEqual(result.awards, []);
     assert.equal(result.totalBondPointsGained, 0);
   });
 
   it("does not award bond progress to a solo success", () => {
-    const result = awardSharedMissionBondProgress(createInitialBondStates(["hero1", "hero2"]), ["hero1"], "success");
+    const result = awardSharedMissionBondProgress(createBondStore(createInitialBondStates(["hero1", "hero2"])), ["hero1"], "success");
 
     assert.deepEqual(result.awards, []);
     assert.equal(result.totalBondPointsGained, 0);
   });
 
   it("updates levels when bond points cross thresholds", () => {
-    const result = awardSharedMissionBondProgress([bond("hero1", "hero2", 2)], ["hero1", "hero2"], "success");
+    const result = awardSharedMissionBondProgress(createBondStore([bond("hero1", "hero2", 2)]), ["hero1", "hero2"], "success");
 
     assert.deepEqual(result.awards, [
       {
@@ -97,6 +98,6 @@ describe("bond progression", () => {
         level: 1
       }
     ]);
-    assert.equal(result.bonds[0].level, 1);
+    assert.equal(bondStoreToArray(result.bonds)[0].level, 1);
   });
 });

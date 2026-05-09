@@ -18,8 +18,8 @@ export const SHIFT_GRADE_FORMULA = {
 
 export function calculateShiftGrade(metrics: ShiftMetrics): ShiftGradeResult {
   // Locked MVP formula: grade uses only successes, failures, and misses.
-  // S requires a perfect shift. A is any non-perfect shift with zero failures.
-  // Once failures exist, B/C/D are based on success percentage.
+  // S requires a perfect shift. Per T45, A also requires at least one success;
+  // all-miss shifts fall through to the success-rate grades and land in D.
   const totalMissions = metrics.successes + metrics.failures + metrics.misses;
   const successRate = totalMissions > 0 ? metrics.successes / totalMissions : 0;
   const score = Math.round(successRate * 100);
@@ -39,7 +39,7 @@ function getGrade(metrics: ShiftMetrics, totalMissions: number, successRate: num
     return "S";
   }
 
-  if (metrics.failures === 0) {
+  if (metrics.failures === 0 && metrics.successes > 0) {
     return "A";
   }
 

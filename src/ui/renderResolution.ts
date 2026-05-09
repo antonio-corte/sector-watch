@@ -1,4 +1,4 @@
-import Phaser from "phaser";
+import type { Scene } from "phaser";
 
 // Logical authoring resolution. All scene coordinates are in this space.
 export const LOGICAL_GAME_WIDTH = 1280;
@@ -39,7 +39,7 @@ export function getLogicalGameSize(): LogicalGameSize {
 // scroll=(0,0) and zoom=2 on a 2560-wide canvas, the camera ends up looking
 // at world [640, 1920] -- the wrong window. centerOn(LOGICAL_W/2, LOGICAL_H/2)
 // snaps the world view to [0, LOGICAL_W] which is what scenes actually draw.
-export function configureSceneForSharpLogicalViewport(scene: Phaser.Scene): void {
+export function applyHiDpiCamera(scene: Scene): void {
   const camera = scene.cameras.main;
 
   if (HIGH_DPI_RENDER_SCALE === 1) {

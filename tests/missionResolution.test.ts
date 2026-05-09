@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { createBondStore } from "../src/systems/bondStore.ts";
+import { getEffectiveSkillSet } from "../src/systems/injurySystem.ts";
 import { resolveMissionOutcome } from "../src/systems/missionResolution.ts";
 import type { BondState, RuntimeHero, RuntimeScenario, SkillSet } from "../src/types/content.ts";
 
@@ -39,13 +41,15 @@ const bond = (heroAId: string, heroBId: string, level: BondState["level"]): Bond
   level
 });
 
+const bondStore = (bonds: BondState[] = []) => createBondStore(bonds);
+
 describe("mission resolution", () => {
   it("uses final chance and RNG roll to produce success", () => {
     const result = resolveMissionOutcome(
       {
         scenario: scenario(),
         heroes: [hero("hero1", [])],
-        bonds: []
+        bonds: bondStore()
       },
       () => 0.25
     );
@@ -60,7 +64,7 @@ describe("mission resolution", () => {
       {
         scenario: scenario(),
         heroes: [hero("hero1", [])],
-        bonds: []
+        bonds: bondStore()
       },
       () => 0.26
     );
@@ -75,7 +79,7 @@ describe("mission resolution", () => {
       {
         scenario: scenario(),
         heroes: [hero("hero1", ["rescue"]), hero("hero2", [])],
-        bonds: [bond("hero1", "hero2", 2)]
+        bonds: bondStore([bond("hero1", "hero2", 2)])
       },
       () => 0.64
     );
@@ -93,7 +97,7 @@ describe("mission resolution", () => {
       {
         scenario: scenario(skillSet(20), ["rescue"]),
         heroes: [hero("hero1", ["rescue"]), hero("hero2", ["rescue"])],
-        bonds: []
+        bonds: bondStore()
       },
       () => 0
     );
@@ -116,7 +120,7 @@ describe("mission resolution", () => {
             mobility: 4
           })
         ],
-        bonds: []
+        bonds: bondStore()
       },
       () => 0
     );
@@ -143,7 +147,7 @@ describe("mission resolution", () => {
       {
         scenario: scenario(),
         heroes: [hero("hero1", []), hero("hero2", [])],
-        bonds: []
+        bonds: bondStore()
       },
       () => 0
     );
@@ -167,7 +171,7 @@ describe("mission resolution", () => {
         {
           scenario: scenario(),
           heroes: [hero("hero1", [])],
-          bonds: []
+          bonds: bondStore()
         },
         () => -1
       ).outcomeRoll,
@@ -178,11 +182,88 @@ describe("mission resolution", () => {
         {
           scenario: scenario(),
           heroes: [hero("hero1", [])],
-          bonds: []
+          bonds: bondStore()
         },
         () => 2
       ).outcomeRoll,
       1
     );
+  });
+});
+
+describe("mission resolution — injury penalty integration (T32)", () => {
+  it("reflects the injury -1 penalty in team skill totals when participants are built via getEffectiveSkillSet", () => {
+    // Acceptance criterion: dispatching an injured hero must invoke
+    // resolveMissionOutcome with skill-1 totals. This pins the contract that
+    // GameplayScene.openMissionResultPanel relies on.
+    const baseSkills = skillSet(5);
+    const injuredParticipant: RuntimeHero = {
+      ...hero("hero-injured", []),
+      skills: getEffectiveSkillSet(baseSkills, 1)
+    };
+
+    const result = resolveMissionOutcome(
+      {
+        scenario: scenario(skillSet(10)),
+        heroes: [injuredParticipant],
+        bonds: bondStore()
+      },
+      () => 0
+    );
+
+    // Effective skill = 5 - 1 = 4; aggregated team total for one participant
+    // matches that effective value, not the raw 5.
+    assert.deepEqual(result.skillComparison.team, skillSet(4));
+  });
+
+  it("does not reduce skills for a non-injured participant built via getEffectiveSkillSet", () => {
+    // Sanity: composing getEffectiveSkillSet with injuryCount = 0 must be a
+    // pass-through, so the helper is safe to apply unconditionally.
+    const baseSkills = skillSet(7);
+    const healthyParticipant: RuntimeHero = {
+      ...hero("hero-healthy", []),
+      skills: getEffectiveSkillSet(baseSkills, 0)
+    };
+
+    const result = resolveMissionOutcome(
+      {
+        scenario: scenario(skillSet(10)),
+        heroes: [healthyParticipant],
+        bonds: bondStore()
+      },
+      () => 0
+    );
+
+    assert.deepEqual(result.skillComparison.team, skillSet(7));
+  });
+
+  it("worked example — preview radar and resolution see the same effective skills for an injured hero", () => {
+    // Mirrors the GameplayScene composition: getEffectiveSkillSet(getHeroSkillSet(id), getHeroInjuryCount(id))
+    // is the SAME helper the inspection radar uses (GameplayScene.getAssignedTeamSkillTotals).
+    // Therefore feeding the same composition into resolveMissionOutcome means
+    // result.skillComparison.team must equal the per-axis sum the radar would display.
+    const baseSkills: SkillSet = {
+      combat: 6,
+      intellect: 4,
+      vigor: 8,
+      charm: 3,
+      mobility: 5
+    };
+    const expectedRadarTotals: SkillSet = getEffectiveSkillSet(baseSkills, 1);
+    const participant: RuntimeHero = {
+      ...hero("hero-x", []),
+      skills: expectedRadarTotals
+    };
+
+    const result = resolveMissionOutcome(
+      {
+        scenario: scenario(skillSet(10)),
+        heroes: [participant],
+        bonds: bondStore()
+      },
+      () => 0
+    );
+
+    assert.deepEqual(result.skillComparison.team, expectedRadarTotals);
   });
 });

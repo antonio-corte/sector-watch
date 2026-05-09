@@ -1,7 +1,7 @@
-import Phaser from "phaser";
+import type { GameObjects, Scene, Types } from "phaser";
 
-import type { HeroAssetKey } from "../assets/asset-manifest";
-import { TEXT_RENDER_RESOLUTION } from "./renderResolution";
+import type { HeroAssetKey } from "../assets/asset-manifest.ts";
+import { TEXT_RENDER_RESOLUTION } from "./renderResolution.ts";
 
 export type ColorToken = {
   hex: `#${string}`;
@@ -14,17 +14,21 @@ export const V2Color = {
   background: {
     app: color("#07111b", 0x07111b),
     gameplay: color("#08131d", 0x08131d),
-    scrim: color("#05080c", 0x05080c)
+    scrim: color("#05080c", 0x05080c),
+    solid: color("#000000", 0x000000)
   },
   surface: {
     hud: color("#102334", 0x102334),
     map: color("#0b1c2a", 0x0b1c2a),
     panel: color("#12283a", 0x12283a),
+    panelInset: color("#0c1925", 0x0c1925),
     roster: color("#102232", 0x102232),
     card: color("#182f42", 0x182f42),
     cardHover: color("#203f58", 0x203f58),
     control: color("#28445a", 0x28445a),
-    controlDisabled: color("#172736", 0x172736)
+    controlDisabled: color("#172736", 0x172736),
+    slot: color("#0b1722", 0x0b1722),
+    xpTrack: color("#020609", 0x020609)
   },
   border: {
     subtle: color("#35546a", 0x35546a),
@@ -44,8 +48,40 @@ export const V2Color = {
     warning: color("#f28a4b", 0xf28a4b),
     danger: color("#d85d5d", 0xd85d5d),
     success: color("#8fd6a3", 0x8fd6a3),
+    // Retained for back-compat with V1 status callers; new code should
+    // prefer the `mission.*` cluster below.
     mission: color("#3b78d8", 0x3b78d8),
     resting: color("#8a74d6", 0x8a74d6)
+  },
+  // Per-phase colors for travel-mission map markers (T37). Returning
+  // intentionally shares `traveling`'s blue — both are "in transit" states.
+  mission: {
+    traveling: color("#3b78d8", 0x3b78d8),
+    resolving: color("#f4c95d", 0xf4c95d),
+    outcomeReady: color("#3f9f64", 0x3f9f64),
+    returning: color("#3b78d8", 0x3b78d8),
+    resting: color("#8a74d6", 0x8a74d6),
+    complete: color("#6f8ba1", 0x6f8ba1)
+  },
+  // Bright outline / glyph color for map markers — sits on top of the
+  // phase fill color and reads as foreground regardless of the underlying
+  // marker color.
+  marker: {
+    outline: color("#f2f4f8", 0xf2f4f8)
+  },
+  // Utility colors for non-design effect surfaces. These exist as named
+  // tokens so the acceptance criterion "no raw hex literals in src/scenes/"
+  // can be enforced without exception.
+  utility: {
+    // Pure white. Two uses: (1) opaque fill for Graphics objects that
+    // serve as GeometryMask sources (only the alpha channel matters);
+    // (2) highlight stroke when a literal pure-white visible edge is
+    // wanted, distinct from `text.primary` which is slightly off-white.
+    opaqueWhite: color("#ffffff", 0xffffff),
+    // Near-transparent fill (used at alpha 0.001) for invisible
+    // interactive hit areas — they need to capture pointer events without
+    // contributing to the visual layer.
+    hitArea: color("#000000", 0x000000)
   },
   heroAccent: {
     daystar: color("#f4c95d", 0xf4c95d),
@@ -88,7 +124,7 @@ export const V2TextStyle = {
     fontFamily: "Arial, sans-serif",
     resolution: TEXT_RENDER_RESOLUTION
   }
-} satisfies Record<string, Phaser.Types.GameObjects.Text.TextStyle>;
+} satisfies Record<string, Types.GameObjects.Text.TextStyle>;
 
 export type V2PanelVariant = "hud" | "map" | "roster" | "panel" | "card";
 
@@ -134,20 +170,20 @@ export const V2PanelStyle = {
 >;
 
 export function setV2SceneBackground(
-  scene: Phaser.Scene,
+  scene: Scene,
   token: ColorToken = V2Color.background.gameplay
 ): void {
   scene.cameras.main.setBackgroundColor(token.hex);
 }
 
 export function drawV2Panel(
-  scene: Phaser.Scene,
+  scene: Scene,
   x: number,
   y: number,
   width: number,
   height: number,
   variant: V2PanelVariant = "panel"
-): Phaser.GameObjects.Rectangle {
+): GameObjects.Rectangle {
   const style = V2PanelStyle[variant];
 
   return scene.add
@@ -157,13 +193,13 @@ export function drawV2Panel(
 }
 
 export function createV2TextButton(
-  scene: Phaser.Scene,
+  scene: Scene,
   x: number,
   y: number,
   label: string,
   onClick: () => void,
-  options: Partial<Phaser.Types.GameObjects.Text.TextStyle> = {}
-): Phaser.GameObjects.Text {
+  options: Partial<Types.GameObjects.Text.TextStyle> = {}
+): GameObjects.Text {
   const button = scene.add
     .text(x, y, label, {
       ...V2TextStyle.button,

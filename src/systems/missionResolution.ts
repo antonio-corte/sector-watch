@@ -2,17 +2,19 @@ import {
   calculateBondBonus,
   type BondBonusResult
 } from "./bondBonusCalculator.ts";
+import type { BondStore } from "./bondStore.ts";
 import {
   calculateTagBonusPassive,
   DEFAULT_PASSIVE_TAG_BONUS,
   type PassiveBonusResult
 } from "./passiveBonusCalculator.ts";
+import type { RandomSource } from "./rng.ts";
 import {
   calculateSuccess,
   sumTeamSkills,
   type SkillRatioSet
 } from "./successCalculator.ts";
-import type { BondState, RuntimeHero, RuntimeScenario, SkillSet } from "../types/content.ts";
+import type { RuntimeHero, RuntimeScenario, SkillSet } from "../types/content.ts";
 
 export type MissionOutcome = "success" | "failure";
 
@@ -36,7 +38,7 @@ export type SkillComparison = {
 export type MissionResolutionInput = {
   scenario: Pick<RuntimeScenario, "id" | "requirements" | "tags">;
   heroes: readonly RuntimeHero[];
-  bonds: readonly BondState[];
+  bonds: BondStore;
   passiveBonusAmount?: number;
 };
 
@@ -54,7 +56,7 @@ export type MissionResolutionResult = {
 
 export function resolveMissionOutcome(
   input: MissionResolutionInput,
-  random = Math.random
+  random: RandomSource
 ): MissionResolutionResult {
   const teamSkillTotals = sumTeamSkills(input.heroes.map((hero) => hero.skills));
   const passiveContribution = calculateTeamPassiveContribution(

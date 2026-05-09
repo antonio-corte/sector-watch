@@ -4,9 +4,7 @@ import {
   getTotalXpToLevel,
   MAX_HERO_LEVEL
 } from "./xpSystem.ts";
-import type { Skill, SkillSet } from "../types/content.ts";
-
-export const MAX_SKILL_VALUE = 10;
+import { SKILL_VALUE_MAX, type Skill, type SkillSet } from "../types/content.ts";
 
 export type LevelUpEligibility = {
   heroId: string;
@@ -63,7 +61,7 @@ export function getEligibleLevelUps(
 }
 
 export function canIncreaseSkill(skills: SkillSet, skill: Skill): boolean {
-  return skills[skill] < MAX_SKILL_VALUE;
+  return skills[skill] < SKILL_VALUE_MAX;
 }
 
 export function applyHeroLevelUp(

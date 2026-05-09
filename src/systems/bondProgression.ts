@@ -1,4 +1,10 @@
 import { getHeroPairs } from "./bondBonusCalculator.ts";
+import {
+  createBondStore,
+  getBondFromStore,
+  getBondKey,
+  type BondStore
+} from "./bondStore.ts";
 import type { MissionOutcome } from "./missionResolution.ts";
 import type { BondState } from "../types/content.ts";
 
@@ -17,7 +23,7 @@ export type BondProgressAward = {
 };
 
 export type BondProgressResult = {
-  bonds: BondState[];
+  bonds: BondStore;
   awards: BondProgressAward[];
   totalBondPointsGained: number;
 };
@@ -48,11 +54,11 @@ export function deriveBondLevel(points: number): BondState["level"] {
 }
 
 export function awardSharedMissionBondProgress(
-  bonds: readonly BondState[],
+  bonds: BondStore,
   heroIds: readonly string[],
   outcome: MissionOutcome
 ): BondProgressResult {
-  const currentBonds = bonds.map((bond) => ({ ...bond }));
+  const currentBonds = createBondStore(bonds.values());
   const uniqueHeroIds = [...new Set(heroIds)];
 
   if (outcome !== "success" || uniqueHeroIds.length < 2) {
@@ -64,16 +70,13 @@ export function awardSharedMissionBondProgress(
   }
 
   const awards = getHeroPairs(uniqueHeroIds).map(([heroAId, heroBId]) => {
-    const existingBondIndex = findBondIndex(currentBonds, heroAId, heroBId);
     const previousBond =
-      existingBondIndex >= 0
-        ? currentBonds[existingBondIndex]
-        : {
-            heroAId,
-            heroBId,
-            points: 0,
-            level: 0 as BondState["level"]
-          };
+      getBondFromStore(currentBonds, heroAId, heroBId) ?? {
+        heroAId,
+        heroBId,
+        points: 0,
+        level: 0 as BondState["level"]
+      };
     const nextPoints = previousBond.points + 1;
     const nextBond: BondState = {
       ...previousBond,
@@ -81,11 +84,7 @@ export function awardSharedMissionBondProgress(
       level: deriveBondLevel(nextPoints)
     };
 
-    if (existingBondIndex >= 0) {
-      currentBonds[existingBondIndex] = nextBond;
-    } else {
-      currentBonds.push(nextBond);
-    }
+    currentBonds.set(getBondKey(heroAId, heroBId), nextBond);
 
     return {
       heroAId: nextBond.heroAId,
@@ -101,12 +100,4 @@ export function awardSharedMissionBondProgress(
     awards,
     totalBondPointsGained: awards.length
   };
-}
-
-function findBondIndex(bonds: readonly BondState[], heroAId: string, heroBId: string): number {
-  return bonds.findIndex(
-    (bond) =>
-      (bond.heroAId === heroAId && bond.heroBId === heroBId) ||
-      (bond.heroAId === heroBId && bond.heroBId === heroAId)
-  );
 }

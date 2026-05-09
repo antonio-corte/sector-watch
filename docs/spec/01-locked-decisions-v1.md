@@ -254,6 +254,26 @@ The XP pool is split among participating heroes:
 - Passive and bond bonuses add to the base skill success chance.
 - Final success chance is clamped between 0% and 100%.
 
+### Base Score Formula (V2 Amendment, ratified per T31)
+
+Base skill success is computed by area coverage of two 5-axis polygons traced
+through the canonical skill order Combat → Intellect → Vigor → Charm → Mobility.
+Per §8.2 of the Gameplay Rules Spec, `covered_i = min(team_i, required_i)`. Per
+§8.3 of the Gameplay Rules Spec, the polygon area reduces to
+`sin(2π/5)/2 · Σ_i max(v_i, 0) · max(v_(i+1 mod 5), 0)`, and the constant
+cancels in the ratio:
+
+```text
+base_score = area(covered_graph) / area(required_graph)
+```
+
+This supersedes the V1 averaged-ratio formulation. Rationale: the averaged
+formulation undertaxed asymmetric requirements (a single missing axis cost only
+1/5 of the score), so a heavily-required axis could be defeated by one weak
+hero. Area coverage collapses both triangles adjacent to a missing axis,
+correcting the V1 imbalance and enforcing the design intent that meeting EACH
+required skill matters.
+
 ### Design Rule
 - Outcomes must feel:
   - fair
@@ -292,10 +312,12 @@ If `total_missions = 0`, grade is D.
 
 Grade rules:
 - S: `successes = total_missions`
-- A: non-perfect shift with `failures = 0`
+- A: non-perfect shift with `failures = 0` and `successes > 0`
 - B: failures exist and `success_rate >= 70%`
 - C: failures exist and `success_rate >= 50%`
-- D: failures exist and `success_rate < 50%`
+- D: `success_rate < 50%`, including all-miss shifts
+
+All-miss shifts (`successes = 0`, `failures = 0`, `misses > 0`) grade as D.
 
 ---
 

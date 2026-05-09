@@ -1,3 +1,4 @@
+import { getBondFromStore, type BondStore } from "./bondStore.ts";
 import type { BondState } from "../types/content.ts";
 
 export const BOND_BONUS_PER_LEVEL = 0.05;
@@ -9,12 +10,12 @@ export type BondBonusResult = {
   contributingPair?: readonly [string, string];
 };
 
-export function calculateBondBonus(heroIds: readonly string[], bonds: readonly BondState[]): BondBonusResult {
+export function calculateBondBonus(heroIds: readonly string[], bonds: BondStore): BondBonusResult {
   let highestBondLevel: BondState["level"] = 0;
   let contributingPair: readonly [string, string] | undefined;
 
   for (const [heroAId, heroBId] of getHeroPairs(heroIds)) {
-    const bond = findBondForPair(bonds, heroAId, heroBId);
+    const bond = getBondFromStore(bonds, heroAId, heroBId);
 
     if (bond && bond.level > highestBondLevel) {
       highestBondLevel = bond.level;
@@ -39,12 +40,4 @@ export function getHeroPairs(heroIds: readonly string[]): Array<readonly [string
   }
 
   return pairs;
-}
-
-function findBondForPair(bonds: readonly BondState[], heroAId: string, heroBId: string): BondState | undefined {
-  return bonds.find(
-    (bond) =>
-      (bond.heroAId === heroAId && bond.heroBId === heroBId) ||
-      (bond.heroAId === heroBId && bond.heroBId === heroAId)
-  );
 }

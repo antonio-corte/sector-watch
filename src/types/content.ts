@@ -4,6 +4,14 @@ export type Skill = (typeof SKILLS)[number];
 
 export type SkillSet = Record<Skill, number>;
 
+/**
+ * Locked skill range bounds (Locked Decisions §7.2). Single source of truth —
+ * any constant duplicating these values (e.g. `MAX_SKILL_VALUE`,
+ * `INSPECTION_RADAR_MAX`) should import from here.
+ */
+export const SKILL_VALUE_MIN = 1;
+export const SKILL_VALUE_MAX = 10;
+
 export const HERO_STATES = [
   "Ready",
   "Traveling",

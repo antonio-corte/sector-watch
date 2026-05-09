@@ -5,8 +5,7 @@ import {
   applyHeroLevelUp,
   canIncreaseSkill,
   getEligibleLevelUps,
-  getPendingLevelUps,
-  MAX_SKILL_VALUE
+  getPendingLevelUps
 } from "../src/systems/levelUpSystem.ts";
 import {
   createHeroLevelMap,
@@ -14,7 +13,7 @@ import {
   getTotalXpToLevel,
   MAX_HERO_LEVEL
 } from "../src/systems/xpSystem.ts";
-import type { SkillSet } from "../src/types/content.ts";
+import { SKILL_VALUE_MAX, type SkillSet } from "../src/types/content.ts";
 
 const skills = (value: number): SkillSet => ({
   combat: value,
@@ -70,7 +69,7 @@ describe("level-up system", () => {
   it("prevents skills from exceeding 10", () => {
     const skillSet = {
       ...skills(5),
-      combat: MAX_SKILL_VALUE
+      combat: SKILL_VALUE_MAX
     };
 
     assert.equal(canIncreaseSkill(skillSet, "combat"), false);

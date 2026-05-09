@@ -11,6 +11,7 @@ import {
   savePlayerProfile,
   type ProfileStorage
 } from "../src/systems/playerProfile.ts";
+import { bondStoreToArray, createBondStore } from "../src/systems/bondStore.ts";
 import type { BondState, RuntimeHero, SkillSet } from "../src/types/content.ts";
 
 class MemoryStorage implements ProfileStorage {
@@ -104,7 +105,7 @@ describe("player profile", () => {
       level: 1
     }];
 
-    const profile = runtimeProgressionToProfile(heroes, heroXp, heroLevels, heroSkillSets, bonds);
+    const profile = runtimeProgressionToProfile(heroes, heroXp, heroLevels, heroSkillSets, createBondStore(bonds));
 
     assert.equal(profile.heroes.hero1.xp, 1125);
     assert.equal(profile.heroes.hero1.level, 2);
@@ -119,12 +120,12 @@ describe("player profile", () => {
       new Map([["hero1", 1125]]),
       new Map([["hero1", 2]]),
       new Map([["hero1", { ...skills(2), combat: 3 }]]),
-      [{
+      createBondStore([{
         heroAId: "hero1",
         heroBId: "hero2",
         points: 9,
         level: 2
-      }]
+      }])
     );
 
     savePlayerProfile(storage, profile);
@@ -133,7 +134,7 @@ describe("player profile", () => {
     assert.equal(progression.heroXp.get("hero1"), 1125);
     assert.equal(progression.heroLevels.get("hero1"), 2);
     assert.equal(progression.heroSkillSets.get("hero1")?.combat, 3);
-    assert.deepEqual(progression.bondStates, [
+    assert.deepEqual(bondStoreToArray(progression.bondStates), [
       {
         heroAId: "hero1",
         heroBId: "hero2",
@@ -141,6 +142,35 @@ describe("player profile", () => {
         level: 2
       }
     ]);
+  });
+
+  it("loads an already-normalized saved profile without changing its shape", () => {
+    const storage = new MemoryStorage();
+    const profile = runtimeProgressionToProfile(
+      heroes,
+      new Map([
+        ["hero1", 1125],
+        ["hero2", 625]
+      ]),
+      new Map([
+        ["hero1", 2],
+        ["hero2", 1]
+      ]),
+      new Map([
+        ["hero1", { ...skills(2), combat: 3 }],
+        ["hero2", skills(3)]
+      ]),
+      createBondStore([{
+        heroAId: "hero1",
+        heroBId: "hero2",
+        points: 9,
+        level: 2
+      }])
+    );
+
+    savePlayerProfile(storage, profile);
+
+    assert.deepEqual(loadPlayerProfile(storage, heroes), profile);
   });
 
   it("resets the single saved profile", () => {

@@ -1,5 +1,11 @@
 import { createInitialBondStates, deriveBondLevel } from "./bondProgression.ts";
 import {
+  bondStoreToArray,
+  createBondStore,
+  getBondKey,
+  type BondStore
+} from "./bondStore.ts";
+import {
   createHeroLevelMap,
   createHeroXpMap,
   HERO_STARTING_LEVEL,
@@ -15,7 +21,7 @@ export type RuntimeProgressionState = {
   heroXp: Map<string, number>;
   heroLevels: Map<string, number>;
   heroSkillSets: Map<string, SkillSet>;
-  bondStates: BondState[];
+  bondStates: BondStore;
 };
 
 export function createDefaultPlayerProfile(heroes: readonly RuntimeHero[]): PlayerProfile {
@@ -59,7 +65,7 @@ export function profileToRuntimeProgression(
     heroXp,
     heroLevels,
     heroSkillSets,
-    bondStates: sanitizeBondStates(profile.bonds, defaultProfile.bonds)
+    bondStates: createBondStore(sanitizeBondStates(profile.bonds, defaultProfile.bonds))
   };
 }
 
@@ -68,7 +74,7 @@ export function runtimeProgressionToProfile(
   heroXp: ReadonlyMap<string, number>,
   heroLevels: ReadonlyMap<string, number>,
   heroSkillSets: ReadonlyMap<string, SkillSet>,
-  bondStates: readonly BondState[]
+  bondStates: BondStore
 ): PlayerProfile {
   return {
     heroes: Object.fromEntries(
@@ -82,7 +88,7 @@ export function runtimeProgressionToProfile(
         }
       ])
     ),
-    bonds: sanitizeBondStates(bondStates, createInitialBondStates(heroes.map((hero) => hero.id)))
+    bonds: sanitizeBondStates(bondStoreToArray(bondStates), createInitialBondStates(heroes.map((hero) => hero.id)))
   };
 }
 
@@ -126,35 +132,28 @@ function normalizePlayerProfile(value: unknown, heroes: readonly RuntimeHero[]):
   }
 
   const storedHeroes = isRecord(value.heroes) ? value.heroes : {};
+  const normalizedHeroes: PlayerProfile["heroes"] = {};
+  const heroIds: string[] = [];
 
-  return runtimeProgressionToProfile(
-    heroes,
-    new Map(
-      heroes.map((hero) => {
-        const storedHero = getStoredHeroRecord(storedHeroes, hero.id);
+  for (const hero of heroes) {
+    const storedHero = getStoredHeroRecord(storedHeroes, hero.id);
 
-        return [hero.id, storedHero ? sanitizeNumber(storedHero.xp, 0) : 0];
-      })
-    ),
-    new Map(
-      heroes.map((hero) => {
-        const storedHero = getStoredHeroRecord(storedHeroes, hero.id);
+    heroIds.push(hero.id);
+    normalizedHeroes[hero.id] = {
+      heroId: hero.id,
+      xp: storedHero ? sanitizeNumber(storedHero.xp, 0) : 0,
+      level: storedHero ? clampInteger(storedHero.level, HERO_STARTING_LEVEL, MAX_HERO_LEVEL) : HERO_STARTING_LEVEL,
+      skills: storedHero ? sanitizeSkillSet(storedHero.skills, hero.skills) : { ...hero.skills }
+    };
+  }
 
-        return [
-          hero.id,
-          storedHero ? clampInteger(storedHero.level, HERO_STARTING_LEVEL, MAX_HERO_LEVEL) : HERO_STARTING_LEVEL
-        ];
-      })
-    ),
-    new Map(
-      heroes.map((hero) => {
-        const storedHero = getStoredHeroRecord(storedHeroes, hero.id);
-
-        return [hero.id, storedHero ? sanitizeSkillSet(storedHero.skills, hero.skills) : { ...hero.skills }];
-      })
-    ),
-    Array.isArray(value.bonds) ? value.bonds.flatMap(normalizeBondState) : []
-  );
+  return {
+    heroes: normalizedHeroes,
+    bonds: sanitizeBondStates(
+      Array.isArray(value.bonds) ? value.bonds.flatMap(normalizeBondState) : [],
+      createInitialBondStates(heroIds)
+    )
+  };
 }
 
 function getStoredHeroRecord(heroes: Record<string, unknown>, heroId: string): Record<string, unknown> | undefined {
@@ -203,10 +202,6 @@ function normalizeBondState(value: unknown): BondState[] {
     points,
     level: deriveBondLevel(points)
   }];
-}
-
-function getBondKey(heroAId: string, heroBId: string): string {
-  return [heroAId, heroBId].sort().join("::");
 }
 
 function sanitizeNumber(value: unknown, fallback: number): number {

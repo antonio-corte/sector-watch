@@ -5,6 +5,7 @@ import {
   calculateBondBonus,
   getHeroPairs
 } from "../src/systems/bondBonusCalculator.ts";
+import { createBondStore } from "../src/systems/bondStore.ts";
 import { calculateSuccess } from "../src/systems/successCalculator.ts";
 import type { BondState, SkillSet } from "../src/types/content.ts";
 
@@ -33,7 +34,7 @@ describe("bond bonus calculator", () => {
   });
 
   it("returns 0% when no bond exists for a team pair", () => {
-    const result = calculateBondBonus(["hero1", "hero2"], []);
+    const result = calculateBondBonus(["hero1", "hero2"], createBondStore([]));
 
     assert.equal(result.highestBondLevel, 0);
     assert.equal(result.bonus, 0);
@@ -41,13 +42,13 @@ describe("bond bonus calculator", () => {
   });
 
   it("maps bond levels to the locked bonus values", () => {
-    assert.equal(calculateBondBonus(["hero1", "hero2"], [bond("hero1", "hero2", 1)]).bonus, 0.05);
-    assert.equal(calculateBondBonus(["hero1", "hero2"], [bond("hero1", "hero2", 2)]).bonus, 0.1);
-    assert.equal(calculateBondBonus(["hero1", "hero2"], [bond("hero1", "hero2", 3)]).bonus, 0.15);
+    assert.equal(calculateBondBonus(["hero1", "hero2"], createBondStore([bond("hero1", "hero2", 1)])).bonus, 0.05);
+    assert.equal(calculateBondBonus(["hero1", "hero2"], createBondStore([bond("hero1", "hero2", 2)])).bonus, 0.1);
+    assert.equal(calculateBondBonus(["hero1", "hero2"], createBondStore([bond("hero1", "hero2", 3)])).bonus, 0.15);
   });
 
   it("matches bonds regardless of stored hero order", () => {
-    const result = calculateBondBonus(["hero1", "hero2"], [bond("hero2", "hero1", 2)]);
+    const result = calculateBondBonus(["hero1", "hero2"], createBondStore([bond("hero2", "hero1", 2)]));
 
     assert.equal(result.highestBondLevel, 2);
     assert.equal(result.bonus, 0.1);
@@ -56,11 +57,11 @@ describe("bond bonus calculator", () => {
   it("uses only the highest bonded pair when multiple pairs exist", () => {
     const result = calculateBondBonus(
       ["hero1", "hero2", "hero3"],
-      [
+      createBondStore([
         bond("hero1", "hero2", 1),
         bond("hero1", "hero3", 3),
         bond("hero2", "hero3", 2)
-      ]
+      ])
     );
 
     assert.equal(result.highestBondLevel, 3);
@@ -71,11 +72,11 @@ describe("bond bonus calculator", () => {
   it("does not stack multiple bonded pairs", () => {
     const result = calculateBondBonus(
       ["hero1", "hero2", "hero3"],
-      [
+      createBondStore([
         bond("hero1", "hero2", 1),
         bond("hero1", "hero3", 1),
         bond("hero2", "hero3", 1)
-      ]
+      ])
     );
 
     assert.equal(result.highestBondLevel, 1);
@@ -83,7 +84,7 @@ describe("bond bonus calculator", () => {
   });
 
   it("can provide the bond bonus used by the success calculator", () => {
-    const bondBonus = calculateBondBonus(["hero1", "hero2"], [bond("hero1", "hero2", 2)]);
+    const bondBonus = calculateBondBonus(["hero1", "hero2"], createBondStore([bond("hero1", "hero2", 2)]));
     const success = calculateSuccess({
       teamSkillTotals: skillSet(5),
       requiredSkills: skillSet(10),
